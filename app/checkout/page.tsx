@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils"
 
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-4 rounded-3xl border-2 border-ink bg-white p-8 text-center shadow-hard">
+    <div className="flex flex-col gap-4 rounded-3xl border-2 border-ink bg-surface p-8 text-center shadow-hard">
       <h2 className="font-heading text-2xl font-black">{title}</h2>
       {children}
     </div>
@@ -92,7 +92,7 @@ export default function CheckoutPage() {
           href="/sign-in"
           className={cn(
             buttonVariants(),
-            "mx-auto h-12 rounded-full border-2 border-ink bg-lemon px-8 font-extrabold text-ink shadow-hard-sm"
+            "mx-auto h-12 rounded-full border-2 border-ink bg-lemon px-8 font-extrabold text-accent-fg shadow-hard-sm"
           )}
         >
           Sign In
@@ -130,9 +130,9 @@ export default function CheckoutPage() {
         {/* Plan summary */}
         <section
           aria-label="Plan summary"
-          className="flex flex-col gap-5 rounded-3xl border-2 border-ink bg-lilac p-6 shadow-hard sm:p-8"
+          className="flex flex-col gap-5 rounded-3xl border-2 border-ink bg-lilac p-6 text-accent-fg shadow-hard sm:p-8"
         >
-          <span className="w-fit rounded-full border-2 border-ink bg-white px-3 py-1 text-xs font-extrabold tracking-wide uppercase">
+          <span className="w-fit rounded-full border-2 border-ink bg-surface px-3 py-1 text-xs font-extrabold tracking-wide text-ink uppercase">
             {role === "tutor" ? "For tutors" : "For students"}
           </span>
           <div>
@@ -145,7 +145,7 @@ export default function CheckoutPage() {
           <ul className="flex flex-col gap-3">
             {plan.perks.map((perk) => (
               <li key={perk} className="flex items-center gap-3 font-bold">
-                <span className="grid size-7 shrink-0 place-items-center rounded-full border-2 border-ink bg-mint">
+                <span className="grid size-7 shrink-0 place-items-center rounded-full border-2 border-ink bg-mint text-accent-fg">
                   <Check className="size-4" aria-hidden="true" />
                 </span>
                 {perk}
@@ -157,7 +157,7 @@ export default function CheckoutPage() {
         {/* Payment details */}
         <section
           aria-label="Payment details"
-          className="flex flex-col gap-5 rounded-3xl border-2 border-ink bg-white p-6 shadow-hard sm:p-8"
+          className="flex flex-col gap-5 rounded-3xl border-2 border-ink bg-surface p-6 shadow-hard sm:p-8"
         >
           <h2 className="font-heading text-2xl font-black">Payment details</h2>
 
@@ -178,7 +178,7 @@ export default function CheckoutPage() {
             type="button"
             onClick={handlePay}
             disabled={paying}
-            className="h-12 cursor-pointer rounded-full border-2 border-ink bg-lemon text-base font-extrabold text-ink shadow-hard transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_black] disabled:translate-y-0 disabled:opacity-60"
+            className="h-12 cursor-pointer rounded-full border-2 border-ink bg-lemon text-base font-extrabold text-accent-fg shadow-hard transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_var(--shadow-color)] disabled:translate-y-0 disabled:opacity-60"
           >
             {paying ? (
               <>

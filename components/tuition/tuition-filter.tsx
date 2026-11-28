@@ -119,7 +119,7 @@ export default function TuitionFilters({ defaults }: { defaults: Defaults }) {
   }
 
   return (
-    <div className="rounded-3xl border-2 border-ink bg-white shadow-hard">
+    <div className="rounded-3xl border-2 border-ink bg-surface shadow-hard">
       {/* Mobile toggle */}
       <button
         type="button"
@@ -132,7 +132,7 @@ export default function TuitionFilters({ defaults }: { defaults: Defaults }) {
           <SlidersHorizontal className="size-5" aria-hidden="true" />
           Filters
           {activeCount > 0 && (
-            <span className="grid size-6 place-items-center rounded-full border-2 border-ink bg-lemon text-xs font-extrabold">
+            <span className="grid size-6 place-items-center rounded-full border-2 border-ink bg-lemon text-xs font-extrabold text-accent-fg">
               {activeCount}
             </span>
           )}
@@ -203,7 +203,7 @@ export default function TuitionFilters({ defaults }: { defaults: Defaults }) {
           <Button
             type="submit"
             disabled={isPending}
-            className="h-12 flex-1 rounded-full border-2 border-ink bg-lemon font-extrabold text-ink shadow-hard transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_black]"
+            className="h-12 flex-1 rounded-full border-2 border-ink bg-lemon font-extrabold text-accent-fg shadow-hard transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_var(--shadow-color)]"
           >
             {isPending ? (
               <>
@@ -218,7 +218,7 @@ export default function TuitionFilters({ defaults }: { defaults: Defaults }) {
             type="button"
             variant="outline"
             onClick={handleReset}
-            className="h-12 rounded-full border-2 border-ink bg-white px-5 font-bold"
+            className="h-12 rounded-full border-2 border-ink bg-surface px-5 font-bold"
           >
             Reset
           </Button>

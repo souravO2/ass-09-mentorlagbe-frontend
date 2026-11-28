@@ -34,7 +34,7 @@ const normalizePhone = (value: string) => value.replace(/[\s-]/g, "")
 
 function Panel({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-4 rounded-3xl border-2 border-ink bg-white p-6 shadow-hard">
+    <div className="flex flex-col gap-4 rounded-3xl border-2 border-ink bg-surface p-6 shadow-hard">
       {children}
     </div>
   )
@@ -63,7 +63,10 @@ function Field({
       </Label>
       {children}
       {error && (
-        <p role="alert" className="text-sm font-bold text-[#B3261E]">
+        <p
+          role="alert"
+          className="text-sm font-bold text-[#B3261E] dark:text-coral"
+        >
           {error}
         </p>
       )}
@@ -92,7 +95,7 @@ function LimitNote({
     return (
       <p
         role="alert"
-        className="flex flex-wrap items-center gap-x-2 text-sm font-bold text-[#B3261E]"
+        className="flex flex-wrap items-center gap-x-2 text-sm font-bold text-[#B3261E] dark:text-coral"
       >
         Could not check your application limit.
         <button type="button" onClick={onRetry} className="text-ink underline">
@@ -104,7 +107,7 @@ function LimitNote({
 
   if (count >= FREE_APPLY_LIMIT) {
     return (
-      <p className="flex flex-col items-center text-sm font-bold text-[#B3261E]">
+      <p className="flex flex-col items-center text-sm font-bold text-[#B3261E] dark:text-coral">
         You have used all {FREE_APPLY_LIMIT} free applications.{" "}
         <span>
           <Link href="/checkout" className="text-lg text-ink underline">
@@ -295,7 +298,7 @@ export default function ApplyForm({ tuition }: { tuition: Tuition }) {
   if (!user) {
     return (
       <Panel>
-        <span className="grid size-12 place-items-center rounded-full border-2 border-ink bg-lemon">
+        <span className="grid size-12 place-items-center rounded-full border-2 border-ink bg-lemon text-accent-fg">
           <Lock className="size-5" aria-hidden="true" />
         </span>
         <h2 className="font-heading text-2xl font-black">Sign in to apply</h2>
@@ -306,7 +309,7 @@ export default function ApplyForm({ tuition }: { tuition: Tuition }) {
           href="/sign-in"
           className={cn(
             buttonVariants(),
-            "h-12 rounded-full border-2 border-ink bg-lemon font-extrabold text-ink shadow-hard-sm"
+            "h-12 rounded-full border-2 border-ink bg-lemon font-extrabold text-accent-fg shadow-hard-sm"
           )}
         >
           Sign In
@@ -332,7 +335,7 @@ export default function ApplyForm({ tuition }: { tuition: Tuition }) {
   if (applied) {
     return (
       <Panel>
-        <span className="grid size-12 place-items-center rounded-full border-2 border-ink bg-mint">
+        <span className="grid size-12 place-items-center rounded-full border-2 border-ink bg-mint text-accent-fg">
           <CheckCircle2 className="size-6" aria-hidden="true" />
         </span>
         <h2 className="font-heading text-2xl font-black">You have applied</h2>
@@ -363,7 +366,7 @@ export default function ApplyForm({ tuition }: { tuition: Tuition }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-5 rounded-3xl border-2 border-ink bg-white p-6 shadow-hard"
+      className="flex flex-col gap-5 rounded-3xl border-2 border-ink bg-surface p-6 shadow-hard"
     >
       <h2 className="font-heading text-2xl font-black">
         Apply for this tuition
@@ -431,7 +434,7 @@ export default function ApplyForm({ tuition }: { tuition: Tuition }) {
       <Button
         type="submit"
         disabled={cannotApply}
-        className="h-12 rounded-full border-2 border-ink bg-lemon text-base font-extrabold text-ink shadow-hard transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_black] disabled:translate-y-0 disabled:opacity-60"
+        className="h-12 rounded-full border-2 border-ink bg-lemon text-base font-extrabold text-accent-fg shadow-hard transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_var(--shadow-color)] disabled:translate-y-0 disabled:opacity-60"
       >
         {isSubmitting ? (
           <>

@@ -41,7 +41,7 @@ function StatusPanel({
     <main className="mx-auto flex min-h-[60vh] w-full max-w-lg flex-col items-center justify-center gap-4 px-6 py-12 text-center">
       <span
         className={cn(
-          "grid size-16 place-items-center rounded-full border-2 border-ink",
+          "grid size-16 place-items-center rounded-full border-2 border-ink text-accent-fg",
           color
         )}
       >
@@ -53,7 +53,7 @@ function StatusPanel({
         href={href}
         className={cn(
           buttonVariants(),
-          "h-12 rounded-full border-2 border-ink bg-lemon px-8 font-extrabold text-ink shadow-hard-sm"
+          "h-12 rounded-full border-2 border-ink bg-lemon px-8 font-extrabold text-accent-fg shadow-hard-sm"
         )}
       >
         {cta}
@@ -142,7 +142,7 @@ export default async function PaymentSuccessPage({
 
   return (
     <main className="mx-auto flex w-full max-w-xl flex-col items-center gap-6 px-6 py-16 text-center">
-      <span className="grid size-20 place-items-center rounded-full border-2 border-ink bg-mint shadow-hard">
+      <span className="grid size-20 place-items-center rounded-full border-2 border-ink bg-mint text-accent-fg shadow-hard">
         <CheckCircle2 className="size-10" aria-hidden="true" />
       </span>
 
@@ -153,7 +153,7 @@ export default async function PaymentSuccessPage({
         </p>
       </div>
 
-      <dl className="flex w-full flex-col gap-3 rounded-3xl border-2 border-ink bg-white p-6 text-left shadow-hard">
+      <dl className="flex w-full flex-col gap-3 rounded-3xl border-2 border-ink bg-surface p-6 text-left shadow-hard">
         {rows.map(([label, value]) => (
           <div key={label} className="flex items-center justify-between gap-4">
             <dt className="text-sm font-medium text-ink-soft">{label}</dt>
@@ -179,7 +179,7 @@ export default async function PaymentSuccessPage({
             rel="noopener noreferrer"
             className={cn(
               buttonVariants({ variant: "outline" }),
-              "h-12 rounded-full border-2 border-ink bg-white px-6 font-bold"
+              "h-12 rounded-full border-2 border-ink bg-surface px-6 font-bold"
             )}
           >
             View receipt

@@ -26,7 +26,7 @@ export default function OverviewSkeleton({
         {Array.from({ length: cards }).map((_, i) => (
           <div
             key={i}
-            className="flex h-full flex-col gap-5 rounded-2xl border-2 border-ink bg-white p-6 shadow-hard"
+            className="flex h-full flex-col gap-5 rounded-2xl border-2 border-ink bg-surface p-6 shadow-hard"
           >
             <Bone className="size-12 rounded-xl" />
             <div className="flex flex-col gap-2">
@@ -38,7 +38,7 @@ export default function OverviewSkeleton({
       </div>
 
       {withSection && (
-        <div className="rounded-3xl border-2 border-ink bg-white p-6 shadow-hard">
+        <div className="rounded-3xl border-2 border-ink bg-surface p-6 shadow-hard">
           <Bone className="mb-5 h-7 w-48" />
           <div className="flex flex-col gap-3">
             {Array.from({ length: 4 }).map((_, i) => (

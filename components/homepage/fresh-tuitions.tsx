@@ -27,7 +27,7 @@ const FreshTuitions = async () => {
       <div className="mt-8 flex w-full justify-center">
         <Link
           href="/tuitions"
-          className="group inline-flex items-center justify-center gap-2 rounded-xl border-2 border-ink bg-lemon px-6 py-3 font-bold text-ink shadow-hard transition-all duration-200 hover:translate-x-1 hover:-translate-y-1 active:translate-x-0 active:translate-y-0"
+          className="group inline-flex items-center justify-center gap-2 rounded-xl border-2 border-ink bg-lemon px-6 py-3 font-bold text-accent-fg shadow-hard transition-all duration-200 hover:translate-x-1 hover:-translate-y-1 active:translate-x-0 active:translate-y-0"
         >
           View all tuitions
           <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />

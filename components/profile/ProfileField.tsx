@@ -22,8 +22,8 @@ export function ProfileField({
   multiline = false,
 }: ProfileFieldProps) {
   const className = readOnly
-    ? "border-black bg-muted"
-    : "border-black bg-white focus-visible:ring-[#CBB8FF]"
+    ? "border-ink bg-muted"
+    : "border-ink bg-surface focus-visible:ring-lilac"
 
   return (
     <div className="space-y-2">

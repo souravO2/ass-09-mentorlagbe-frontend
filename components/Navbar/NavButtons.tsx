@@ -16,7 +16,7 @@ export default function NavButtons({
       <Link
         href="/sign-in"
         onClick={onClick}
-        className={cn(base, "bg-white text-ink")}
+        className={cn(base, "bg-surface text-ink")}
       >
         Sign In
       </Link>

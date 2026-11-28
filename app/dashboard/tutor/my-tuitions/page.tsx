@@ -39,7 +39,7 @@ export default async function MyTuitionsPage() {
           href="/dashboard/tutor/post-tuition"
           className={cn(
             buttonVariants(),
-            "h-12 rounded-full border-2 border-ink bg-lemon px-7 font-extrabold text-ink shadow-hard transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_black]"
+            "h-12 rounded-full border-2 border-ink bg-lemon px-7 font-extrabold text-accent-fg shadow-hard transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_var(--shadow-color)]"
           )}
         >
           <SquarePlus className="mr-2 h-8 w-8" />
@@ -47,7 +47,7 @@ export default async function MyTuitionsPage() {
         </Link>
       </header>
       {tuitions.length === 0 ? (
-        <div className="rounded-3xl border-2 border-ink bg-white p-10 text-center shadow-hard">
+        <div className="rounded-3xl border-2 border-ink bg-surface p-10 text-center shadow-hard">
           <h2 className="font-heading text-2xl font-black">No tuitions yet</h2>
           <p className="mt-2 text-ink-soft">
             Post your first batch and it will show up here.

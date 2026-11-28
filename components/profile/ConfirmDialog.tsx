@@ -34,9 +34,9 @@ export function ProfileConfirmDialog({
         if (!isSaving) onOpenChange(next)
       }}
     >
-      <AlertDialogContent className="gap-0 rounded-3xl border-2 border-black bg-white p-6 text-black shadow-[5px_5px_0_black] sm:max-w-md md:p-8">
+      <AlertDialogContent className="gap-0 rounded-3xl border-2 border-ink bg-surface p-6 text-ink shadow-[5px_5px_0_var(--shadow-color)] sm:max-w-md md:p-8">
         <AlertDialogHeader className="items-start gap-0 text-left sm:text-left">
-          <div className="mb-5 grid size-12 place-items-center rounded-full border-2 border-black bg-[#CBB8FF] shadow-[2px_2px_0_black]">
+          <div className="mb-5 grid size-12 place-items-center rounded-full border-2 border-ink bg-lilac text-accent-fg shadow-[2px_2px_0_var(--shadow-color)]">
             <UserRound className="size-6" strokeWidth={2.5} />
           </div>
 
@@ -44,7 +44,7 @@ export function ProfileConfirmDialog({
             Update your profile?
           </AlertDialogTitle>
 
-          <AlertDialogDescription className="mt-2 text-base text-gray-600">
+          <AlertDialogDescription className="mt-2 text-base text-ink-soft">
             Your name, photo, phone, bio and account type will be saved to your
             account.
           </AlertDialogDescription>
@@ -53,7 +53,7 @@ export function ProfileConfirmDialog({
         <AlertDialogFooter className="mt-8 gap-3 sm:space-x-0">
           <AlertDialogCancel
             disabled={isSaving}
-            className="mt-0 h-11 cursor-pointer rounded-full border-2 border-black bg-white px-6 font-bold text-black shadow-[3px_3px_0_black] transition hover:translate-x-0.5 hover:translate-y-0.5 hover:bg-gray-100 hover:shadow-none disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-0 h-11 cursor-pointer rounded-full border-2 border-ink bg-surface px-6 font-bold text-ink shadow-[3px_3px_0_var(--shadow-color)] transition hover:translate-x-0.5 hover:translate-y-0.5 hover:bg-ink/10 hover:shadow-none disabled:cursor-not-allowed disabled:opacity-60"
           >
             Cancel
           </AlertDialogCancel>
@@ -64,7 +64,7 @@ export function ProfileConfirmDialog({
               e.preventDefault()
               onConfirm()
             }}
-            className="h-11 cursor-pointer rounded-full border-2 border-black bg-[#FFDA3F] px-6 font-bold text-black shadow-[3px_3px_0_black] transition hover:translate-x-0.5 hover:translate-y-0.5 hover:bg-[#FFDA3F] hover:shadow-none disabled:cursor-not-allowed disabled:opacity-60"
+            className="h-11 cursor-pointer rounded-full border-2 border-ink bg-lemon px-6 font-bold text-black shadow-[3px_3px_0_var(--shadow-color)] transition hover:translate-x-0.5 hover:translate-y-0.5 hover:bg-lemon hover:shadow-none disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSaving ? (
               <>

@@ -36,7 +36,7 @@ export default function NavLinks({
             className={cn(
               "rounded-full border-2 px-4 py-2 text-[15px] font-bold transition-colors",
               active
-                ? "border-ink bg-lemon"
+                ? "border-ink bg-lemon text-accent-fg"
                 : "border-transparent hover:bg-lemon/50"
             )}
           >
@@ -52,7 +52,7 @@ export default function NavLinks({
           className={cn(
             "rounded-full border-2 px-4 py-2 text-[15px] font-bold transition-colors",
             pathname.startsWith("/dashboard")
-              ? "border-ink bg-lemon"
+              ? "border-ink bg-lemon text-accent-fg"
               : "border-transparent hover:bg-lemon/50"
           )}
         >

@@ -63,7 +63,7 @@ export default async function TuitionsPage({
             href="/dashboard/tutor/post-tuition"
             className={cn(
               buttonVariants(),
-              "ml-auto h-12 rounded-full border-2 border-ink bg-lemon px-7 font-extrabold text-ink shadow-hard transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_black]"
+              "ml-auto h-12 rounded-full border-2 border-ink bg-lemon px-7 font-extrabold text-accent-fg shadow-hard transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_var(--shadow-color)]"
             )}
           >
             <SquarePlus className="mr-2 h-8 w-8" />
@@ -106,7 +106,7 @@ export default async function TuitionsPage({
                   href="/tuitions"
                   className={cn(
                     buttonVariants(),
-                    "h-11 rounded-full border-2 border-ink bg-lemon px-6 font-extrabold text-ink shadow-hard-sm"
+                    "h-11 rounded-full border-2 border-ink bg-lemon px-6 font-extrabold text-accent-fg shadow-hard-sm"
                   )}
                 >
                   Clear filters

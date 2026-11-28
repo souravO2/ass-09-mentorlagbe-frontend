@@ -17,9 +17,9 @@ const plans = [
     name: "Pro",
     description: "Grow your tutoring business with more opportunities.",
     freePlan: "Free plan includes 2 tuition posts",
-    color: "bg-[#4038F5]",
+    color: "bg-blue",
     textColor: "text-white",
-    buttonColor: "bg-[#FFDF35]",
+    buttonColor: "bg-lemon",
     icon: GraduationCap,
     features: [
       "Unlimited tuition posts",
@@ -33,7 +33,7 @@ const plans = [
     name: "Pro",
     description: "Find and save more tutoring opportunities.",
     freePlan: "Free plan includes 5 bookmarks",
-    color: "bg-[#FF5A43]",
+    color: "bg-coral",
     textColor: "text-black",
     buttonColor: "bg-white",
     icon: Bookmark,
@@ -54,15 +54,15 @@ const PriceCard = () => {
         return (
           <div
             key={plan.role}
-            className={`${plan.color} ${plan.textColor} flex flex-col rounded-3xl border-2 border-black p-6 shadow-[5px_5px_0_#111] sm:p-8`}
+            className={`${plan.color} ${plan.textColor} flex flex-col rounded-3xl border-2 border-ink p-6 shadow-[5px_5px_0_var(--shadow-color)] sm:p-8`}
           >
             {/* Plan label */}
             <div className="flex items-center justify-between gap-3">
-              <span className="rounded-full border-2 border-black bg-white px-4 py-1.5 text-xs font-extrabold text-black">
+              <span className="rounded-full border-2 border-ink bg-white px-4 py-1.5 text-xs font-extrabold text-black">
                 {plan.role}
               </span>
 
-              <div className="grid size-12 place-items-center rounded-2xl border-2 border-black bg-white text-black">
+              <div className="grid size-12 place-items-center rounded-2xl border-2 border-ink bg-white text-black">
                 <PlanIcon className="size-6" />
               </div>
             </div>
@@ -82,7 +82,7 @@ const PriceCard = () => {
             </div>
 
             {/* Features */}
-            <div className="mt-6 rounded-2xl border-2 border-black/20 bg-black/5 p-4">
+            <div className="mt-6 rounded-2xl border-2 border-ink/20 bg-black/5 p-4">
               <p className="mb-4 flex items-center gap-2 text-sm font-extrabold">
                 <Sparkles className="size-4" />
                 What&apos;s included
@@ -94,7 +94,7 @@ const PriceCard = () => {
                     key={feature}
                     className="flex items-start gap-3 text-sm font-semibold"
                   >
-                    <span className="grid size-5 shrink-0 place-items-center rounded-full border-2 border-black bg-white text-black">
+                    <span className="grid size-5 shrink-0 place-items-center rounded-full border-2 border-ink bg-white text-black">
                       <Check className="size-3" strokeWidth={3} />
                     </span>
                     <span>{feature}</span>
@@ -104,7 +104,7 @@ const PriceCard = () => {
             </div>
 
             {/* Free plan info */}
-            <div className="mt-4 flex items-center gap-2 rounded-xl border-2 border-black bg-white px-4 py-3 text-sm font-bold text-black">
+            <div className="mt-4 flex items-center gap-2 rounded-xl border-2 border-ink bg-white px-4 py-3 text-sm font-bold text-black">
               <BadgeCheck className="size-5 shrink-0" />
               <span>{plan.freePlan}</span>
             </div>
@@ -112,7 +112,7 @@ const PriceCard = () => {
             {/* CTA */}
             <Link
               href="/checkout"
-              className={`${plan.buttonColor} mt-6 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-black px-6 py-4 text-sm font-extrabold text-black shadow-[3px_4px_0_#111] transition-all hover:translate-y-0.5 hover:shadow-[1px_2px_0_#111] active:translate-y-1 active:shadow-none`}
+              className={`${plan.buttonColor} mt-6 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-ink px-6 py-4 text-sm font-extrabold text-black shadow-[3px_4px_0_var(--shadow-color)] transition-all hover:translate-y-0.5 hover:shadow-[1px_2px_0_var(--shadow-color)] active:translate-y-1 active:shadow-none`}
             >
               Subscribe with Stripe
               <Infinity className="size-5" />

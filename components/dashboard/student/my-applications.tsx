@@ -119,7 +119,7 @@ export default function MyApplications({
         type="button"
         variant="outline"
         onClick={() => setCancelTarget(application)}
-        className="h-9 rounded-full border-2 border-ink bg-white font-bold hover:bg-coral"
+        className="h-9 rounded-full border-2 border-ink bg-surface font-bold hover:bg-coral hover:text-accent-fg"
       >
         <X className="size-4" aria-hidden="true" />
         Cancel
@@ -150,12 +150,12 @@ export default function MyApplications({
             className={cn(
               "flex items-center gap-2 rounded-full border-2 border-ink px-4 py-2 text-sm font-bold transition-colors",
               filter === value
-                ? "bg-lemon shadow-hard-sm"
-                : "bg-white hover:bg-lemon/50"
+                ? "bg-lemon text-accent-fg shadow-hard-sm"
+                : "bg-surface hover:bg-lemon/50"
             )}
           >
             {label}
-            <span className="grid min-w-6 place-items-center rounded-full border-2 border-ink bg-white px-1 text-xs font-extrabold">
+            <span className="grid min-w-6 place-items-center rounded-full border-2 border-ink bg-surface px-1 text-xs font-extrabold">
               {counts[value]}
             </span>
           </button>
@@ -177,7 +177,7 @@ export default function MyApplications({
                 href="/tuitions"
                 className={cn(
                   buttonVariants(),
-                  "h-11 rounded-full border-2 border-ink bg-lemon px-6 font-extrabold text-ink shadow-hard-sm"
+                  "h-11 rounded-full border-2 border-ink bg-lemon px-6 font-extrabold text-accent-fg shadow-hard-sm"
                 )}
               >
                 Browse Tuitions
@@ -188,7 +188,7 @@ export default function MyApplications({
       ) : (
         <>
           {/* Desktop table */}
-          <div className="hidden rounded-3xl border-2 border-ink bg-white p-2 shadow-hard md:block">
+          <div className="hidden rounded-3xl border-2 border-ink bg-surface p-2 shadow-hard md:block">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -238,7 +238,7 @@ export default function MyApplications({
             {visible.map((a) => (
               <li
                 key={a._id}
-                className="flex flex-col gap-3 rounded-2xl border-2 border-ink bg-white p-5 shadow-hard-sm"
+                className="flex flex-col gap-3 rounded-2xl border-2 border-ink bg-surface p-5 shadow-hard-sm"
               >
                 <div className="flex items-start justify-between gap-3">
                   <Link
@@ -283,7 +283,7 @@ export default function MyApplications({
         open={!!cancelTarget}
         onOpenChange={(open) => !open && !cancelling && setCancelTarget(null)}
       >
-        <AlertDialogContent className="rounded-3xl border-2 border-ink bg-white shadow-hard">
+        <AlertDialogContent className="rounded-3xl border-2 border-ink bg-surface shadow-hard">
           <AlertDialogHeader>
             <AlertDialogTitle className="font-heading text-2xl font-black">
               Cancel this application?
@@ -296,7 +296,7 @@ export default function MyApplications({
           <AlertDialogFooter>
             <AlertDialogCancel
               disabled={cancelling}
-              className="h-12 rounded-full border-2 border-ink bg-white px-6 font-bold"
+              className="h-12 rounded-full border-2 border-ink bg-surface px-6 font-bold"
             >
               Keep it
             </AlertDialogCancel>
@@ -306,7 +306,7 @@ export default function MyApplications({
                 event.preventDefault()
                 confirmCancel()
               }}
-              className="h-12 rounded-full border-2 border-ink bg-coral px-6 font-bold text-ink hover:bg-coral/90"
+              className="h-12 rounded-full border-2 border-ink bg-coral px-6 font-bold text-accent-fg hover:bg-coral/90"
             >
               {cancelling ? (
                 <>

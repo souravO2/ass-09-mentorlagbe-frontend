@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function PaymentCancelPage() {
   return (
     <main className="mx-auto flex min-h-[60vh] w-full max-w-lg flex-col items-center justify-center gap-6 px-6 py-16 text-center">
-      <span className="grid size-20 place-items-center rounded-full border-2 border-ink bg-coral shadow-hard">
+      <span className="grid size-20 place-items-center rounded-full border-2 border-ink bg-coral text-accent-fg shadow-hard">
         <XCircle className="size-10" aria-hidden="true" />
       </span>
 
@@ -28,7 +28,7 @@ export default function PaymentCancelPage() {
           href="/checkout"
           className={cn(
             buttonVariants(),
-            "h-12 rounded-full border-2 border-ink bg-lemon px-8 font-extrabold text-ink shadow-hard-sm"
+            "h-12 rounded-full border-2 border-ink bg-lemon px-8 font-extrabold text-accent-fg shadow-hard-sm"
           )}
         >
           Try again
@@ -37,7 +37,7 @@ export default function PaymentCancelPage() {
           href="/checkout"
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "h-12 rounded-full border-2 border-ink bg-white px-6 font-bold"
+            "h-12 rounded-full border-2 border-ink bg-surface px-6 font-bold"
           )}
         >
           Back to Pricing

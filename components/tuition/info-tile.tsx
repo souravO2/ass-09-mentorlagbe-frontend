@@ -15,11 +15,11 @@ export default function InfoTile({
   return (
     <div
       className={cn(
-        "flex items-center gap-4 rounded-2xl border-2 border-ink bg-white p-4 shadow-hard-sm",
+        "flex items-center gap-4 rounded-2xl border-2 border-ink bg-surface p-4 shadow-hard-sm",
         className
       )}
     >
-      <span className="grid size-11 shrink-0 place-items-center rounded-xl border-2 border-ink bg-lemon">
+      <span className="grid size-11 shrink-0 place-items-center rounded-xl border-2 border-ink bg-lemon text-accent-fg">
         <Icon className="size-5" aria-hidden="true" />
       </span>
       <div className="min-w-0">

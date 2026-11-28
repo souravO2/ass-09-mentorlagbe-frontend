@@ -65,7 +65,7 @@ const fmtDate = (iso: string) =>
   })
 
 const roleTriggerClass =
-  "h-10 w-36 rounded-xl border-2 border-ink bg-white px-3 font-semibold capitalize focus-visible:ring-2 focus-visible:ring-lilac focus-visible:ring-offset-2"
+  "h-10 w-36 rounded-xl border-2 border-ink bg-surface px-3 font-semibold capitalize focus-visible:ring-2 focus-visible:ring-lilac focus-visible:ring-offset-2"
 
 export default function UsersTable({
   initialUsers,
@@ -202,7 +202,7 @@ export default function UsersTable({
         variant="outline"
         className={cn(
           "rounded-full border-2 border-ink font-extrabold text-ink capitalize",
-          plan === "pro" ? "bg-mint" : "bg-white"
+          plan === "pro" ? "bg-mint text-accent-fg" : "bg-surface"
         )}
       >
         {plan}
@@ -233,12 +233,12 @@ export default function UsersTable({
               className={cn(
                 "flex items-center gap-2 rounded-full border-2 border-ink px-4 py-2 text-sm font-bold transition-colors",
                 filter === value
-                  ? "bg-lemon shadow-hard-sm"
-                  : "bg-white hover:bg-lemon/50"
+                  ? "bg-lemon text-accent-fg shadow-hard-sm"
+                  : "bg-surface hover:bg-lemon/50"
               )}
             >
               {label}
-              <span className="grid min-w-6 place-items-center rounded-full border-2 border-ink bg-white px-1 text-xs font-extrabold">
+              <span className="grid min-w-6 place-items-center rounded-full border-2 border-ink bg-surface px-1 text-xs font-extrabold">
                 {counts[value]}
               </span>
             </button>
@@ -270,7 +270,7 @@ export default function UsersTable({
       ) : (
         <>
           {/* Desktop table */}
-          <div className="hidden rounded-3xl border-2 border-ink bg-white p-2 shadow-hard md:block">
+          <div className="hidden rounded-3xl border-2 border-ink bg-surface p-2 shadow-hard md:block">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -310,7 +310,7 @@ export default function UsersTable({
             {visible.map((u) => (
               <li
                 key={u._id}
-                className="flex flex-col gap-4 rounded-2xl border-2 border-ink bg-white p-5 shadow-hard-sm"
+                className="flex flex-col gap-4 rounded-2xl border-2 border-ink bg-surface p-5 shadow-hard-sm"
               >
                 <UserCell name={u.name} email={u.email} image={u.image} />
                 <div className="flex flex-wrap items-center gap-2">
@@ -331,7 +331,7 @@ export default function UsersTable({
         open={!!pending}
         onOpenChange={(open) => !open && !saving && setPending(null)}
       >
-        <AlertDialogContent className="rounded-3xl border-2 border-ink bg-white shadow-hard">
+        <AlertDialogContent className="rounded-3xl border-2 border-ink bg-surface shadow-hard">
           <AlertDialogHeader>
             <AlertDialogTitle className="font-heading text-2xl font-black">
               Change this user&apos;s role?
@@ -347,7 +347,7 @@ export default function UsersTable({
           <AlertDialogFooter>
             <AlertDialogCancel
               disabled={saving}
-              className="h-12 rounded-full border-2 border-ink bg-white px-6 font-bold"
+              className="h-12 rounded-full border-2 border-ink bg-surface px-6 font-bold"
             >
               Cancel
             </AlertDialogCancel>
@@ -357,7 +357,7 @@ export default function UsersTable({
                 event.preventDefault()
                 confirmRoleChange()
               }}
-              className="h-12 rounded-full border-2 border-ink bg-lemon px-6 font-extrabold text-ink hover:bg-lemon/90"
+              className="h-12 rounded-full border-2 border-ink bg-lemon px-6 font-extrabold text-accent-fg hover:bg-lemon/90"
             >
               {saving ? (
                 <>

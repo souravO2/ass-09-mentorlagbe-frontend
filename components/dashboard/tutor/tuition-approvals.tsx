@@ -38,9 +38,9 @@ const filters: { value: Filter; label: string }[] = [
 ]
 
 const statusStyle: Record<ApplicationStatus, string> = {
-  pending: "bg-lemon text-ink",
-  accepted: "bg-mint text-ink",
-  rejected: "bg-coral text-ink",
+  pending: "bg-lemon text-accent-fg",
+  accepted: "bg-mint text-accent-fg",
+  rejected: "bg-coral text-accent-fg",
 }
 
 function ApprovalBadge({ status }: { status: ApplicationStatus }) {
@@ -165,7 +165,7 @@ export default function ApplicationApprovals({
           description="View and manage applications from students for your tuition posts."
         />
 
-        <Badge className="w-fit rounded-full border-2 border-ink bg-lemon px-4 py-1.5 text-sm font-extrabold text-ink shadow-none">
+        <Badge className="w-fit rounded-full border-2 border-ink bg-lemon px-4 py-1.5 text-sm font-extrabold text-accent-fg shadow-none">
           Tutor
         </Badge>
       </header>
@@ -185,13 +185,13 @@ export default function ApplicationApprovals({
             className={cn(
               "flex items-center gap-2 rounded-full border-2 border-ink px-4 py-2 text-sm font-bold transition-colors",
               filter === value
-                ? "bg-lemon shadow-hard-sm"
-                : "bg-white hover:bg-lemon/50"
+                ? "bg-lemon text-accent-fg shadow-hard-sm"
+                : "bg-surface hover:bg-lemon/50"
             )}
           >
             {label}
 
-            <span className="grid min-w-6 place-items-center rounded-full border-2 border-ink bg-white px-1 text-xs font-extrabold">
+            <span className="grid min-w-6 place-items-center rounded-full border-2 border-ink bg-surface px-1 text-xs font-extrabold">
               {counts[value]}
             </span>
           </button>
@@ -199,7 +199,7 @@ export default function ApplicationApprovals({
       </div>
 
       {visible.length === 0 ? (
-        <div className="rounded-3xl border-2 border-ink bg-white p-10 text-center shadow-hard">
+        <div className="rounded-3xl border-2 border-ink bg-surface p-10 text-center shadow-hard">
           <h2 className="font-heading text-xl font-black">
             No {filter} applications
           </h2>
@@ -211,7 +211,7 @@ export default function ApplicationApprovals({
       ) : (
         <>
           {/* Desktop table */}
-          <div className="hidden overflow-hidden rounded-3xl border-2 border-ink bg-white p-3 shadow-hard md:block md:p-5">
+          <div className="hidden overflow-hidden rounded-3xl border-2 border-ink bg-surface p-3 shadow-hard md:block md:p-5">
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
@@ -295,7 +295,7 @@ export default function ApplicationApprovals({
                               type="button"
                               disabled={busyId === a._id}
                               onClick={() => requestApproval(a, "accepted")}
-                              className="h-10 rounded-full border-2 border-ink bg-mint px-4 font-bold text-ink shadow-hard-sm hover:bg-mint/90"
+                              className="h-10 rounded-full border-2 border-ink bg-mint px-4 font-bold text-accent-fg shadow-hard-sm hover:bg-mint/90"
                             >
                               {busyId === a._id ? (
                                 <Loader2 className="size-4 animate-spin" />
@@ -311,7 +311,7 @@ export default function ApplicationApprovals({
                               variant="outline"
                               disabled={busyId === a._id}
                               onClick={() => requestApproval(a, "rejected")}
-                              className="h-10 rounded-full border-2 border-ink bg-white px-4 font-bold text-ink shadow-hard-sm hover:bg-coral"
+                              className="h-10 rounded-full border-2 border-ink bg-surface px-4 font-bold text-ink shadow-hard-sm hover:bg-coral hover:text-accent-fg"
                             >
                               Reject
                             </Button>
@@ -330,7 +330,7 @@ export default function ApplicationApprovals({
             {visible.map((a) => (
               <li
                 key={a._id}
-                className="flex flex-col gap-4 rounded-2xl border-2 border-ink bg-white p-5 shadow-hard-sm"
+                className="flex flex-col gap-4 rounded-2xl border-2 border-ink bg-surface p-5 shadow-hard-sm"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -386,7 +386,7 @@ export default function ApplicationApprovals({
                     type="button"
                     disabled={busyId === a._id}
                     onClick={() => requestApproval(a, "accepted")}
-                    className="h-11 rounded-full border-2 border-ink bg-mint font-bold text-ink shadow-hard-sm hover:bg-mint/90"
+                    className="h-11 rounded-full border-2 border-ink bg-mint font-bold text-accent-fg shadow-hard-sm hover:bg-mint/90"
                   >
                     {busyId === a._id ? (
                       <Loader2 className="size-4 animate-spin" />
@@ -403,7 +403,7 @@ export default function ApplicationApprovals({
                       variant="outline"
                       disabled={busyId === a._id}
                       onClick={() => requestApproval(a, "rejected")}
-                      className="h-11 rounded-full border-2 border-ink bg-white font-bold text-ink shadow-hard-sm hover:bg-coral"
+                      className="h-11 rounded-full border-2 border-ink bg-surface font-bold text-ink shadow-hard-sm hover:bg-coral hover:text-accent-fg"
                     >
                       Reject
                     </Button>
@@ -422,7 +422,7 @@ export default function ApplicationApprovals({
           if (!open) setActionTarget(null)
         }}
       >
-        <AlertDialogContent className="rounded-3xl border-2 border-ink bg-white shadow-hard">
+        <AlertDialogContent className="rounded-3xl border-2 border-ink bg-surface shadow-hard">
           <AlertDialogHeader>
             <AlertDialogTitle className="font-heading text-2xl font-black">
               {actionTarget?.nextStatus === "accepted"
@@ -438,7 +438,7 @@ export default function ApplicationApprovals({
           </AlertDialogHeader>
 
           <AlertDialogFooter>
-            <AlertDialogCancel className="h-12 rounded-full border-2 border-ink bg-white px-6 font-bold">
+            <AlertDialogCancel className="h-12 rounded-full border-2 border-ink bg-surface px-6 font-bold">
               Go back
             </AlertDialogCancel>
 

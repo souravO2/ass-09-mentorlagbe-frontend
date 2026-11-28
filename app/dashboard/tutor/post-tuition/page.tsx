@@ -49,19 +49,19 @@ const initialForm: TuitionForm = {
 }
 
 const inputClass =
-  "h-12 w-full rounded-xl border-2 border-ink bg-white px-4 font-medium placeholder:text-ink/45 focus-visible:ring-2 focus-visible:ring-lilac focus-visible:ring-offset-2 disabled:bg-paper"
+  "h-12 w-full rounded-xl border-2 border-ink bg-surface px-4 font-medium placeholder:text-ink/45 focus-visible:ring-2 focus-visible:ring-lilac focus-visible:ring-offset-2 disabled:bg-paper"
 
 const selectTriggerClass =
-  "h-12 w-full rounded-xl border-2 border-ink bg-white px-4 font-semibold focus-visible:ring-2 focus-visible:ring-lilac focus-visible:ring-offset-2"
+  "h-12 w-full rounded-xl border-2 border-ink bg-surface px-4 font-semibold focus-visible:ring-2 focus-visible:ring-lilac focus-visible:ring-offset-2"
 
 const selectContentClass =
-  "rounded-xl border-2 border-black bg-white p-1 shadow-[4px_4px_0_black]"
+  "rounded-xl border-2 border-ink bg-surface p-1 shadow-[4px_4px_0_var(--shadow-color)]"
 
 const selectItemClass =
-  "cursor-pointer rounded-lg font-semibold focus:bg-[#CBB8FF] focus:text-black data-[state=checked]:bg-lemon"
+  "cursor-pointer rounded-lg font-semibold focus:bg-lilac focus:text-black data-[state=checked]:bg-lemon data-[state=checked]:text-accent-fg"
 
 const textareaClass =
-  "min-h-40 w-full resize-y rounded-xl border-2 border-ink bg-white px-4 py-3 font-medium placeholder:text-ink/45 focus-visible:ring-2 focus-visible:ring-lilac focus-visible:ring-offset-2"
+  "min-h-40 w-full resize-y rounded-xl border-2 border-ink bg-surface px-4 py-3 font-medium placeholder:text-ink/45 focus-visible:ring-2 focus-visible:ring-lilac focus-visible:ring-offset-2"
 
 async function uploadToImgBB(file: File) {
   const body = new FormData()
@@ -101,7 +101,10 @@ function Field({
       </Label>
       {children}
       {error && (
-        <p role="alert" className="text-sm font-bold text-[#B3261E]">
+        <p
+          role="alert"
+          className="text-sm font-bold text-[#B3261E] dark:text-coral"
+        >
           {error}
         </p>
       )}
@@ -317,7 +320,7 @@ export default function PostTuitionPage() {
             href="/pricing"
             className={cn(
               buttonVariants({ variant: "outline" }),
-              "h-11 shrink-0 rounded-xl border-2 border-ink bg-lemon px-5 font-extrabold shadow-hard hover:translate-x-px hover:translate-y-px hover:shadow-[2px_2px_0_black]"
+              "h-11 shrink-0 rounded-xl border-2 border-ink bg-lemon px-5 font-extrabold text-accent-fg shadow-hard hover:translate-x-px hover:translate-y-px hover:shadow-[2px_2px_0_var(--shadow-color)]"
             )}
           >
             Upgrade to Pro
@@ -327,7 +330,7 @@ export default function PostTuitionPage() {
 
       <form
         onSubmit={handleSubmit}
-        className="flex w-full flex-col gap-7 rounded-3xl border-2 border-ink bg-white p-6 shadow-hard sm:p-8"
+        className="flex w-full flex-col gap-7 rounded-3xl border-2 border-ink bg-surface p-6 shadow-hard sm:p-8"
       >
         <div className="grid w-full min-w-0 grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           <Field id="title" label="Title" error={errors.title}>
@@ -531,14 +534,17 @@ export default function PostTuitionPage() {
                   type="button"
                   onClick={removeBanner}
                   aria-label="Remove cover image"
-                  className="absolute top-4 right-4 grid size-10 place-items-center rounded-full border-2 border-ink bg-white shadow-hard-sm transition hover:-translate-y-0.5"
+                  className="absolute top-4 right-4 grid size-10 place-items-center rounded-full border-2 border-ink bg-surface shadow-hard-sm transition hover:-translate-y-0.5"
                 >
                   <X className="size-4" />
                 </button>
               )}
             </div>
             {errors.banner && (
-              <p role="alert" className="text-sm font-bold text-[#B3261E]">
+              <p
+                role="alert"
+                className="text-sm font-bold text-[#B3261E] dark:text-coral"
+              >
                 {errors.banner}
               </p>
             )}
@@ -549,7 +555,7 @@ export default function PostTuitionPage() {
           <Button
             type="submit"
             disabled={isSubmitting || limitReached}
-            className={`${limitReached ? "bg-coral" : "bg-lemon"} ml-auto h-12 rounded-full border-2 border-ink px-8 text-base font-extrabold text-ink shadow-hard transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_black] disabled:translate-y-0 disabled:opacity-60`}
+            className={`${limitReached ? "bg-coral" : "bg-lemon"} ml-auto h-12 rounded-full border-2 border-ink px-8 text-base font-extrabold text-accent-fg shadow-hard transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_var(--shadow-color)] disabled:translate-y-0 disabled:opacity-60`}
           >
             {isSubmitting ? (
               <>

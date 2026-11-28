@@ -52,13 +52,13 @@ export function ProfileImageUpload({
   return (
     <div className="flex flex-col items-center gap-4">
       <div className="relative">
-        <Avatar className="size-36 border-2 border-black">
+        <Avatar className="size-36 border-2 border-ink">
           <AvatarImage
             src={imagePreview || undefined}
             alt="Profile picture"
             className="object-cover"
           />
-          <AvatarFallback className="bg-[#CBB8FF] text-4xl font-black">
+          <AvatarFallback className="bg-lilac text-4xl font-black text-accent-fg">
             {initials || "U"}
           </AvatarFallback>
         </Avatar>
@@ -69,7 +69,7 @@ export function ProfileImageUpload({
             size="icon"
             variant="destructive"
             onClick={handleDelete}
-            className="absolute -top-2 -right-2 size-9 cursor-pointer rounded-full border-2 border-black hover:bg-coral"
+            className="absolute -top-2 -right-2 size-9 cursor-pointer rounded-full border-2 border-ink hover:bg-coral hover:text-accent-fg"
             aria-label="Delete profile picture"
           >
             <Trash2 className="size-4" />
@@ -81,7 +81,7 @@ export function ProfileImageUpload({
         type="button"
         variant="outline"
         onClick={() => inputRef.current?.click()}
-        className="cursor-pointer rounded-full border-2 border-black font-bold shadow-[3px_3px_0_black] hover:translate-y-0.5 hover:shadow-none"
+        className="cursor-pointer rounded-full border-2 border-ink font-bold shadow-[3px_3px_0_var(--shadow-color)] hover:translate-y-0.5 hover:shadow-none"
       >
         <Camera className="mr-2 size-4" />
         Choose Image
@@ -95,12 +95,12 @@ export function ProfileImageUpload({
         className="hidden"
       />
 
-      <p className="text-muted-foreground text-center text-xs">
+      <p className="text-center text-xs text-muted-foreground">
         JPG, PNG or WEBP · Maximum 5MB
       </p>
 
       {imageFile && (
-        <p className="text-muted-foreground flex max-w-full items-center gap-1 truncate text-xs font-medium">
+        <p className="flex max-w-full items-center gap-1 truncate text-xs font-medium text-muted-foreground">
           <ImagePlus className="size-3 shrink-0" />
           <span className="truncate">{imageFile.name}</span>
         </p>

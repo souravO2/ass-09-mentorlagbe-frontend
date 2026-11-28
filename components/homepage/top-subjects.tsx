@@ -29,7 +29,7 @@ const TopSubjects = async () => {
           <Link
             key={item.subject}
             href={`/tuitions?subject=${item.subject}`}
-            className={`flex min-h-13 items-center justify-between gap-3 rounded-2xl border-2 border-ink px-4 py-3 font-black text-ink shadow-hard transition-all duration-200 hover:translate-x-1 hover:-translate-y-1 hover:shadow-hard-sm active:translate-x-0 active:translate-y-0 ${
+            className={`flex min-h-13 items-center justify-between gap-3 rounded-2xl border-2 border-ink px-4 py-3 font-black text-accent-fg shadow-hard transition-all duration-200 hover:translate-x-1 hover:-translate-y-1 hover:shadow-hard-sm active:translate-x-0 active:translate-y-0 ${
               subjectColors[index % subjectColors.length]
             }`}
           >

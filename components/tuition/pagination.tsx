@@ -58,7 +58,7 @@ export default function Pagination({
       {page > 1 ? (
         <Link
           href={href(page - 1)}
-          className={cn(itemClass, "flex gap-1 bg-white shadow-hard-sm")}
+          className={cn(itemClass, "flex gap-1 bg-surface shadow-hard-sm")}
         >
           <ChevronLeft className="size-4" aria-hidden="true" /> Previous
         </Link>
@@ -85,8 +85,8 @@ export default function Pagination({
             className={cn(
               itemClass,
               p === page
-                ? "bg-lemon shadow-hard-sm"
-                : "bg-white hover:bg-lemon/50"
+                ? "bg-lemon text-accent-fg shadow-hard-sm"
+                : "bg-surface hover:bg-lemon/50"
             )}
           >
             {p}
@@ -97,7 +97,7 @@ export default function Pagination({
       {page < totalPages ? (
         <Link
           href={href(page + 1)}
-          className={cn(itemClass, "flex gap-1 bg-white shadow-hard-sm")}
+          className={cn(itemClass, "flex gap-1 bg-surface shadow-hard-sm")}
         >
           Next <ChevronRight className="size-4" aria-hidden="true" />
         </Link>

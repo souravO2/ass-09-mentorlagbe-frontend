@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-lemon px-6 py-16 text-center">
+    <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-lemon px-6 py-16 text-center text-accent-fg">
       <p className="font-heading text-[clamp(7rem,28vw,13rem)] leading-[0.9] font-black tracking-tight">
         404
       </p>
@@ -26,7 +26,7 @@ export default function NotFound() {
         </Link>
         <Link
           href="/tuitions"
-          className="rounded-full border-2 border-ink bg-white px-6 py-3 font-bold text-ink shadow-hard-sm"
+          className="rounded-full border-2 border-ink bg-surface px-6 py-3 font-bold text-ink shadow-hard-sm"
         >
           Browse Tuitions
         </Link>

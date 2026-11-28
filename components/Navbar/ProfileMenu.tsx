@@ -34,7 +34,7 @@ export function RoleBadge({
   return (
     <span
       className={cn(
-        "rounded-full border-2 border-ink px-2.5 py-0.5 text-xs font-extrabold capitalize",
+        "rounded-full border-2 border-ink px-2.5 py-0.5 text-xs font-extrabold text-accent-fg capitalize",
         roleStyle[role],
         className
       )}
@@ -78,11 +78,11 @@ export default function ProfileMenu({ user }: { user: User }) {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="Open account menu"
-        className="flex cursor-pointer items-center gap-2.5 rounded-full border-2 border-ink bg-white py-1 pr-3 pl-1 shadow-hard-sm outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2"
+        className="flex cursor-pointer items-center gap-2.5 rounded-full border-2 border-ink bg-surface py-1 pr-3 pl-1 shadow-hard-sm outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2"
       >
         <Avatar className="size-9 border-2 border-ink">
           <AvatarImage src={user.image ?? undefined} alt="" />
-          <AvatarFallback className="bg-lilac font-extrabold">
+          <AvatarFallback className="bg-lilac font-extrabold text-accent-fg">
             {initials}
           </AvatarFallback>
         </Avatar>
@@ -95,7 +95,7 @@ export default function ProfileMenu({ user }: { user: User }) {
       <DropdownMenuContent
         align="end"
         sideOffset={10}
-        className="w-64 rounded-2xl border-2 border-ink bg-white p-2 shadow-hard"
+        className="w-64 rounded-2xl border-2 border-ink bg-surface p-2 shadow-hard"
       >
         <DropdownMenuGroup>
           <DropdownMenuLabel className="flex flex-col gap-1.5 p-3">
@@ -109,7 +109,7 @@ export default function ProfileMenu({ user }: { user: User }) {
         <DropdownMenuSeparator className="bg-ink/20" />
         <DropdownMenuItem
           onClick={() => router.push(`/dashboard/${role}`)}
-          className="cursor-pointer rounded-xl p-3 font-semibold focus:bg-lemon"
+          className="cursor-pointer rounded-xl p-3 font-semibold focus:bg-lemon focus:text-accent-fg"
         >
           <LayoutDashboard className="size-4" />
           Dashboard
@@ -117,7 +117,7 @@ export default function ProfileMenu({ user }: { user: User }) {
 
         <DropdownMenuItem
           onClick={() => router.push("/profile")}
-          className="cursor-pointer rounded-xl p-3 font-semibold focus:bg-lemon"
+          className="cursor-pointer rounded-xl p-3 font-semibold focus:bg-lemon focus:text-accent-fg"
         >
           <UserPen className="size-4" />
           Profile
@@ -125,7 +125,7 @@ export default function ProfileMenu({ user }: { user: User }) {
         <DropdownMenuSeparator className="bg-ink/20" />
         <DropdownMenuItem
           onClick={handleSignOut}
-          className="cursor-pointer rounded-xl p-3 font-semibold focus:bg-coral"
+          className="cursor-pointer rounded-xl p-3 font-semibold focus:bg-coral focus:text-accent-fg"
         >
           <LogOut className="size-4" />
           Sign Out

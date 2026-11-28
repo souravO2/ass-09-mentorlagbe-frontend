@@ -10,6 +10,7 @@ import NavButtons from "./NavButtons"
 import { signOut } from "@/lib/auth-client"
 import { RoleBadge } from "./ProfileMenu"
 import Image from "next/image"
+import ThemeToggle from "./ThemeToggle"
 
 type MobileUser = {
   name: string
@@ -115,7 +116,7 @@ export default function MobileMenu({
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="relative z-60 grid size-11 place-items-center rounded-full border-2 border-ink bg-lemon shadow-hard-sm"
+        className="relative z-60 grid size-11 place-items-center rounded-full border-2 border-ink bg-lemon text-accent-fg shadow-hard-sm"
       >
         {open ? <X className="size-5" /> : <Menu className="size-5" />}
       </button>
@@ -141,7 +142,9 @@ export default function MobileMenu({
               ) : signedIn && user ? (
                 <div className="mt-8 border-t-2 border-ink pt-6">
                   <div className="mb-5 flex items-center gap-3">
-                    <div className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-ink bg-lilac font-bold">
+                    {/* Mobile Theme Toggle */}
+                    <ThemeToggle className="my-2 mr-2" />
+                    <div className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-ink bg-lilac font-bold text-accent-fg">
                       {user.image ? (
                         <Image
                           src={user.image}
@@ -155,7 +158,7 @@ export default function MobileMenu({
 
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-extrabold">{user.name}</p>
-                      <p className="truncate text-sm text-gray-500">
+                      <p className="truncate text-sm text-ink-soft">
                         {user.email}
                       </p>
                     </div>
@@ -167,7 +170,7 @@ export default function MobileMenu({
                     <button
                       type="button"
                       onClick={() => navigate(`/dashboard/${role}`)}
-                      className="flex items-center gap-3 rounded-xl border-2 border-transparent px-4 py-3 text-left font-bold transition hover:border-ink hover:bg-lilac"
+                      className="flex items-center gap-3 rounded-xl border-2 border-transparent px-4 py-3 text-left font-bold transition hover:border-ink hover:bg-lilac hover:text-accent-fg"
                     >
                       <LayoutDashboard className="size-5" />
                       Dashboard
@@ -176,7 +179,7 @@ export default function MobileMenu({
                     <button
                       type="button"
                       onClick={() => navigate("/profile")}
-                      className="flex items-center gap-3 rounded-xl border-2 border-transparent px-4 py-3 text-left font-bold transition hover:border-ink hover:bg-lilac"
+                      className="flex items-center gap-3 rounded-xl border-2 border-transparent px-4 py-3 text-left font-bold transition hover:border-ink hover:bg-lilac hover:text-accent-fg"
                     >
                       <UserPen className="size-5" />
                       Edit Profile
@@ -186,7 +189,7 @@ export default function MobileMenu({
                       type="button"
                       disabled={isSigningOut}
                       onClick={handleSignOut}
-                      className="flex items-center gap-3 rounded-xl border-2 border-transparent px-4 py-3 text-left font-bold text-red-600 transition hover:border-ink hover:bg-red-50 disabled:opacity-50"
+                      className="flex items-center gap-3 rounded-xl border-2 border-transparent px-4 py-3 text-left font-bold text-red-600 transition hover:border-ink hover:bg-red-500/10 disabled:opacity-50"
                     >
                       <LogOut className="size-5" />
                       {isSigningOut ? "Signing out..." : "Sign Out"}
@@ -194,10 +197,13 @@ export default function MobileMenu({
                   </div>
                 </div>
               ) : (
-                <NavButtons
-                  className="mt-8 flex flex-col [&>a]:py-3"
-                  onClick={() => setOpen(false)}
-                />
+                <>
+                  <ThemeToggle className="mt-8" />
+                  <NavButtons
+                    className="mt-8 flex flex-col [&>a]:py-3"
+                    onClick={() => setOpen(false)}
+                  />
+                </>
               )}
             </div>
           </div>

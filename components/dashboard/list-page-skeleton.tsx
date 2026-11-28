@@ -38,7 +38,7 @@ export default function ListPageSkeleton({
       )}
 
       {/* Desktop table */}
-      <div className="hidden rounded-3xl border-2 border-ink bg-white p-5 shadow-hard md:block">
+      <div className="hidden rounded-3xl border-2 border-ink bg-surface p-5 shadow-hard md:block">
         <div className="flex flex-col gap-4">
           <Bone className="h-6 w-full" />
           {Array.from({ length: rows }).map((_, i) => (
@@ -52,7 +52,7 @@ export default function ListPageSkeleton({
         {Array.from({ length: Math.min(rows, 4) }).map((_, i) => (
           <li
             key={i}
-            className="flex flex-col gap-4 rounded-2xl border-2 border-ink bg-white p-5 shadow-hard-sm"
+            className="flex flex-col gap-4 rounded-2xl border-2 border-ink bg-surface p-5 shadow-hard-sm"
           >
             <div className="flex items-start justify-between gap-3">
               <Bone className="h-6 w-2/3" />

@@ -18,7 +18,7 @@ export default function StatusBadge({
     <Badge
       variant="outline"
       className={cn(
-        "rounded-full border-2 border-ink font-extrabold text-ink capitalize",
+        "rounded-full border-2 border-ink font-extrabold text-accent-fg capitalize",
         styles[status],
         className
       )}

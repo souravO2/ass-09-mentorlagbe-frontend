@@ -51,7 +51,7 @@ function PlanBadge({ name }: { name: string }) {
   return (
     <Badge
       variant="outline"
-      className="rounded-full border-2 border-ink bg-mint font-extrabold text-ink"
+      className="rounded-full border-2 border-ink bg-mint font-extrabold text-accent-fg"
     >
       {name}
     </Badge>
@@ -166,12 +166,12 @@ export default function TransactionsTable({
               className={cn(
                 "flex items-center gap-2 rounded-full border-2 border-ink px-4 py-2 text-sm font-bold transition-colors",
                 filter === value
-                  ? "bg-lemon shadow-hard-sm"
-                  : "bg-white hover:bg-lemon/50"
+                  ? "bg-lemon text-accent-fg shadow-hard-sm"
+                  : "bg-surface hover:bg-lemon/50"
               )}
             >
               {label}
-              <span className="grid min-w-6 place-items-center rounded-full border-2 border-ink bg-white px-1 text-xs font-extrabold">
+              <span className="grid min-w-6 place-items-center rounded-full border-2 border-ink bg-surface px-1 text-xs font-extrabold">
                 {counts[value]}
               </span>
             </button>
@@ -211,7 +211,7 @@ export default function TransactionsTable({
       ) : (
         <>
           {/* Desktop table */}
-          <div className="hidden rounded-3xl border-2 border-ink bg-white p-2 shadow-hard md:block">
+          <div className="hidden rounded-3xl border-2 border-ink bg-surface p-2 shadow-hard md:block">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -258,7 +258,7 @@ export default function TransactionsTable({
             {visible.map((p) => (
               <li
                 key={p._id}
-                className="flex flex-col gap-4 rounded-2xl border-2 border-ink bg-white p-5 shadow-hard-sm"
+                className="flex flex-col gap-4 rounded-2xl border-2 border-ink bg-surface p-5 shadow-hard-sm"
               >
                 <div className="flex items-start justify-between gap-3">
                   <UserCell name={p.customer_name} email={p.customer_email} />

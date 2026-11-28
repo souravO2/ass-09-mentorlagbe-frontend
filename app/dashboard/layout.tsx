@@ -108,14 +108,14 @@ export default function DashboardLayout({
           type="button"
           aria-label="Close menu"
           onClick={closeMobileDrawer}
-          className="fixed inset-0 z-30 bg-ink/50 lg:hidden"
+          className="fixed inset-0 z-30 bg-black/50 lg:hidden"
         />
       )}
 
       {/* Sidebar */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r-2 border-ink bg-white transition-all duration-200 lg:static",
+          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r-2 border-ink bg-surface transition-all duration-200 lg:static",
           collapsed && "lg:w-20",
           mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         )}
@@ -176,7 +176,7 @@ export default function DashboardLayout({
           >
             <Avatar className="size-10 shrink-0 border-2 border-ink">
               <AvatarImage src={user.image ?? undefined} alt="" />
-              <AvatarFallback className="bg-lilac font-extrabold">
+              <AvatarFallback className="bg-lilac font-extrabold text-accent-fg">
                 {initials}
               </AvatarFallback>
             </Avatar>
@@ -195,7 +195,7 @@ export default function DashboardLayout({
             onClick={handleSignOut}
             title="Sign Out"
             className={cn(
-              "mt-2 flex w-full items-center gap-3 rounded-xl border-2 border-transparent px-3.5 py-3 font-bold hover:bg-coral",
+              "mt-2 flex w-full items-center gap-3 rounded-xl border-2 border-transparent px-3.5 py-3 font-bold hover:bg-coral hover:text-accent-fg",
               collapsed && "lg:justify-center lg:px-0"
             )}
           >
@@ -214,7 +214,7 @@ export default function DashboardLayout({
             type="button"
             onClick={toggleSidebar}
             aria-label="Toggle sidebar"
-            className="grid size-11 place-items-center rounded-full border-2 border-ink bg-white shadow-hard-sm"
+            className="grid size-11 place-items-center rounded-full border-2 border-ink bg-surface shadow-hard-sm"
           >
             <Menu className="size-5 lg:hidden" aria-hidden="true" />
 
@@ -240,7 +240,7 @@ export default function DashboardLayout({
             <Link
               href="/"
               onClick={closeMobileDrawer}
-              className="flex items-center gap-2 rounded-full border-2 border-ink bg-white px-4 py-2 text-sm font-bold shadow-hard-sm"
+              className="flex items-center gap-2 rounded-full border-2 border-ink bg-surface px-4 py-2 text-sm font-bold shadow-hard-sm"
             >
               <Home className="size-4" aria-hidden="true" />
               Home
@@ -255,7 +255,7 @@ export default function DashboardLayout({
             >
               <Avatar className="size-10 border-2 border-ink">
                 <AvatarImage src={user.image ?? undefined} alt="" />
-                <AvatarFallback className="bg-lilac font-extrabold">
+                <AvatarFallback className="bg-lilac font-extrabold text-accent-fg">
                   {initials}
                 </AvatarFallback>
               </Avatar>

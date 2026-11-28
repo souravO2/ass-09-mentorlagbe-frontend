@@ -16,7 +16,7 @@ export default function PageHeader({
   return (
     <header className={cn("flex flex-col items-start gap-4", className)}>
       {eyebrow && (
-        <span className="rounded-full border-2 border-ink bg-lemon px-3 py-1 text-sm font-extrabold">
+        <span className="rounded-full border-2 border-ink bg-lemon px-3 py-1 text-sm font-extrabold text-accent-fg">
           {eyebrow}
         </span>
       )}
@@ -25,7 +25,9 @@ export default function PageHeader({
         {highlight && (
           <>
             {" "}
-            <span className="rounded-lg bg-lemon px-2">{highlight}</span>
+            <span className="rounded-lg bg-lemon px-2 text-accent-fg">
+              {highlight}
+            </span>
           </>
         )}
       </h1>

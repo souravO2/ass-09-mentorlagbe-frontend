@@ -37,7 +37,7 @@ export default function ProfilePage() {
 
   if (isPending) {
     return (
-      <div className="grid min-h-screen place-items-center bg-[#F7F4FF]">
+      <div className="grid min-h-screen place-items-center bg-paper">
         Loading profile...
       </div>
     )
@@ -204,26 +204,26 @@ function ProfileForm({ user }: { user: ProfileUser }) {
     .toUpperCase()
 
   return (
-    <div className="mx-auto min-h-screen max-w-7xl bg-[#F7F4FF] text-black">
+    <div className="mx-auto min-h-screen max-w-7xl bg-paper text-ink">
       <main className="p-5 md:p-10">
         <header className="mb-8 flex flex-wrap items-center justify-between gap-5">
           <div>
-            <p className="text-sm font-semibold text-gray-500">YOUR ACCOUNT</p>
+            <p className="text-sm font-semibold text-ink-soft">YOUR ACCOUNT</p>
 
             <h1 className="text-3xl font-black md:text-4xl">Update Profile</h1>
 
-            <p className="text-gray-600">Edit your personal information</p>
+            <p className="text-ink-soft">Edit your personal information</p>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="rounded-full border-2 border-black bg-[#FFDA3F] px-4 py-2 text-sm font-bold capitalize">
+            <span className="rounded-full border-2 border-ink bg-lemon px-4 py-2 text-sm font-bold text-accent-fg capitalize">
               {user.role || "Student"}
             </span>
             {user.role !== "admin" && (
               <span
                 className={cn(
-                  "rounded-full border-2 border-black px-4 py-2 text-sm font-bold capitalize",
-                  plan === "pro" ? "bg-[#CBB8FF]" : "bg-gray-100"
+                  "rounded-full border-2 border-ink px-4 py-2 text-sm font-bold capitalize",
+                  plan === "pro" ? "bg-lilac text-accent-fg" : "bg-ink/10"
                 )}
               >
                 {plan} Plan
@@ -234,14 +234,14 @@ function ProfileForm({ user }: { user: ProfileUser }) {
               variant="outline"
               disabled={isUploading || isSaving}
               onClick={handleSignOut}
-              className="cursor-pointer rounded-full border-2 border-ink bg-coral px-4 py-4 font-extrabold text-ink shadow-[3px_3px_0_black] transition hover:-translate-y-0.5 hover:bg-red-600 hover:shadow-[4px_4px_0_black] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:translate-y-0 disabled:opacity-50"
+              className="cursor-pointer rounded-full border-2 border-ink bg-coral px-4 py-4 font-extrabold text-accent-fg shadow-[3px_3px_0_var(--shadow-color)] transition hover:-translate-y-0.5 hover:bg-red-600 hover:shadow-[4px_4px_0_var(--shadow-color)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:translate-y-0 disabled:opacity-50"
             >
               Sign Out
             </Button>
           </div>
         </header>
 
-        <section className="rounded-3xl border-2 border-black bg-white p-6 shadow-[5px_5px_0_black] md:p-10">
+        <section className="rounded-3xl border-2 border-ink bg-surface p-6 shadow-[5px_5px_0_var(--shadow-color)] md:p-10">
           <div className="grid gap-10 md:grid-cols-[180px_1fr]">
             <ProfileImageUpload
               imagePreview={imagePreview}
@@ -290,20 +290,20 @@ function ProfileForm({ user }: { user: ProfileUser }) {
                     value={role}
                     onValueChange={(value) => setRole(value as UserRole)}
                   >
-                    <SelectTrigger className="h-12 rounded-xl border-2 border-black bg-white font-semibold shadow-[3px_3px_0_black] focus:ring-[#CBB8FF]">
+                    <SelectTrigger className="h-12 rounded-xl border-2 border-ink bg-surface font-semibold shadow-[3px_3px_0_var(--shadow-color)] focus:ring-lilac">
                       <SelectValue placeholder="Select account type" />
                     </SelectTrigger>
 
-                    <SelectContent className="rounded-xl border-2 border-black bg-white p-1 shadow-[4px_4px_0_black]">
+                    <SelectContent className="rounded-xl border-2 border-ink bg-surface p-1 shadow-[4px_4px_0_var(--shadow-color)]">
                       <SelectItem
                         value="student"
-                        className="cursor-pointer rounded-lg font-semibold focus:bg-[#CBB8FF] focus:text-black data-[state=checked]:bg-[#FFDA3F]"
+                        className="cursor-pointer rounded-lg font-semibold focus:bg-lilac focus:text-black data-[state=checked]:bg-lemon data-[state=checked]:text-accent-fg"
                       >
                         Student
                       </SelectItem>
                       <SelectItem
                         value="tutor"
-                        className="cursor-pointer rounded-lg font-semibold focus:bg-[#CBB8FF] focus:text-black data-[state=checked]:bg-[#FFDA3F]"
+                        className="cursor-pointer rounded-lg font-semibold focus:bg-lilac focus:text-black data-[state=checked]:bg-lemon data-[state=checked]:text-accent-fg"
                       >
                         Tutor
                       </SelectItem>
@@ -317,7 +317,7 @@ function ProfileForm({ user }: { user: ProfileUser }) {
                   type="button"
                   disabled={isUploading || isSaving}
                   onClick={() => setShowConfirm(true)}
-                  className="h-12 cursor-pointer rounded-full border-2 border-black bg-[#FFDA3F] px-7 font-bold text-black shadow-[3px_3px_0_black] transition hover:translate-x-0.5 hover:translate-y-0.5 hover:bg-[#FFDA3F] hover:shadow-none disabled:cursor-not-allowed disabled:opacity-60"
+                  className="h-12 cursor-pointer rounded-full border-2 border-ink bg-lemon px-7 font-bold text-black shadow-[3px_3px_0_var(--shadow-color)] transition hover:translate-x-0.5 hover:translate-y-0.5 hover:bg-lemon hover:shadow-none disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isUploading
                     ? "Uploading image..."

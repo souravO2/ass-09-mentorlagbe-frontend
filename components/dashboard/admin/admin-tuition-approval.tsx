@@ -42,9 +42,9 @@ const filters: { value: Filter; label: string }[] = [
 ]
 
 const statusStyle: Record<ApprovalStatus, string> = {
-  pending: "bg-lemon text-ink",
-  approved: "bg-mint text-ink",
-  rejected: "bg-coral text-ink",
+  pending: "bg-lemon text-accent-fg",
+  approved: "bg-mint text-accent-fg",
+  rejected: "bg-coral text-accent-fg",
 }
 
 const fmtFee = (n: number) => `৳${n.toLocaleString("en-US")}`
@@ -187,7 +187,7 @@ export default function AdminTuitionApprovals({
           description="Approve or reject tutor posts."
         />
 
-        <Badge className="w-fit rounded-full border-2 border-ink bg-lemon px-4 py-1.5 text-sm font-extrabold text-ink shadow-none">
+        <Badge className="w-fit rounded-full border-2 border-ink bg-lemon px-4 py-1.5 text-sm font-extrabold text-accent-fg shadow-none">
           Admin
         </Badge>
       </header>
@@ -208,13 +208,13 @@ export default function AdminTuitionApprovals({
               className={cn(
                 "flex items-center gap-2 rounded-full border-2 border-ink px-4 py-2 text-sm font-bold transition-colors",
                 filter === value
-                  ? "bg-lemon shadow-hard-sm"
-                  : "bg-white hover:bg-lemon/50"
+                  ? "bg-lemon text-accent-fg shadow-hard-sm"
+                  : "bg-surface hover:bg-lemon/50"
               )}
             >
               {label}
 
-              <span className="grid min-w-6 place-items-center rounded-full border-2 border-ink bg-white px-1 text-xs font-extrabold">
+              <span className="grid min-w-6 place-items-center rounded-full border-2 border-ink bg-surface px-1 text-xs font-extrabold">
                 {counts[value]}
               </span>
             </button>
@@ -238,7 +238,7 @@ export default function AdminTuitionApprovals({
       </div>
 
       {visible.length === 0 ? (
-        <div className="rounded-3xl border-2 border-ink bg-white p-10 text-center shadow-hard">
+        <div className="rounded-3xl border-2 border-ink bg-surface p-10 text-center shadow-hard">
           <h2 className="font-heading text-xl font-black">
             {term
               ? "No matching tuitions"
@@ -256,7 +256,7 @@ export default function AdminTuitionApprovals({
       ) : (
         <>
           {/* Desktop table */}
-          <div className="hidden overflow-hidden rounded-3xl border-2 border-ink bg-white p-3 shadow-hard md:block md:p-5">
+          <div className="hidden overflow-hidden rounded-3xl border-2 border-ink bg-surface p-3 shadow-hard md:block md:p-5">
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
@@ -337,7 +337,7 @@ export default function AdminTuitionApprovals({
                               type="button"
                               disabled={busyId !== null}
                               onClick={() => requestApproval(t, "approved")}
-                              className="h-10 rounded-full border-2 border-ink bg-mint px-4 font-bold text-ink shadow-hard-sm hover:bg-mint/90"
+                              className="h-10 rounded-full border-2 border-ink bg-mint px-4 font-bold text-accent-fg shadow-hard-sm hover:bg-mint/90"
                             >
                               {busyId === t._id ? (
                                 <Loader2 className="size-4 animate-spin" />
@@ -353,7 +353,7 @@ export default function AdminTuitionApprovals({
                               variant="outline"
                               disabled={busyId !== null}
                               onClick={() => requestApproval(t, "rejected")}
-                              className="h-10 rounded-full border-2 border-ink bg-white px-4 font-bold text-ink shadow-hard-sm hover:bg-coral"
+                              className="h-10 rounded-full border-2 border-ink bg-surface px-4 font-bold text-ink shadow-hard-sm hover:bg-coral hover:text-accent-fg"
                             >
                               {busyId === t._id ? (
                                 <Loader2 className="size-4 animate-spin" />
@@ -376,7 +376,7 @@ export default function AdminTuitionApprovals({
             {visible.map((t) => (
               <li
                 key={t._id}
-                className="flex flex-col gap-4 rounded-2xl border-2 border-ink bg-white p-5 shadow-hard-sm"
+                className="flex flex-col gap-4 rounded-2xl border-2 border-ink bg-surface p-5 shadow-hard-sm"
               >
                 <div className="flex items-start justify-between gap-3">
                   <Link
@@ -437,7 +437,7 @@ export default function AdminTuitionApprovals({
                       type="button"
                       disabled={busyId !== null}
                       onClick={() => requestApproval(t, "approved")}
-                      className="h-11 rounded-full border-2 border-ink bg-mint font-bold text-ink shadow-hard-sm hover:bg-mint/90"
+                      className="h-11 rounded-full border-2 border-ink bg-mint font-bold text-accent-fg shadow-hard-sm hover:bg-mint/90"
                     >
                       {busyId === t._id ? (
                         <Loader2 className="size-4 animate-spin" />
@@ -453,7 +453,7 @@ export default function AdminTuitionApprovals({
                       variant="outline"
                       disabled={busyId !== null}
                       onClick={() => requestApproval(t, "rejected")}
-                      className="h-11 rounded-full border-2 border-ink bg-white font-bold text-ink shadow-hard-sm hover:bg-coral"
+                      className="h-11 rounded-full border-2 border-ink bg-surface font-bold text-ink shadow-hard-sm hover:bg-coral hover:text-accent-fg"
                     >
                       {busyId === t._id ? (
                         <Loader2 className="size-4 animate-spin" />
@@ -478,7 +478,7 @@ export default function AdminTuitionApprovals({
           }
         }}
       >
-        <AlertDialogContent className="rounded-3xl border-2 border-ink bg-white shadow-hard">
+        <AlertDialogContent className="rounded-3xl border-2 border-ink bg-surface shadow-hard">
           <AlertDialogHeader>
             <AlertDialogTitle className="font-heading text-2xl font-black">
               {actionTarget?.nextStatus === "approved"
@@ -496,7 +496,7 @@ export default function AdminTuitionApprovals({
           <AlertDialogFooter>
             <AlertDialogCancel
               disabled={busyId !== null}
-              className="h-12 rounded-full border-2 border-ink bg-white px-6 font-bold"
+              className="h-12 rounded-full border-2 border-ink bg-surface px-6 font-bold"
             >
               Go back
             </AlertDialogCancel>

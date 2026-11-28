@@ -23,7 +23,7 @@ export default function Loading() {
           <Bone className="h-16 w-full rounded-3xl lg:hidden" />
 
           {/* Desktop: full filter card */}
-          <div className="hidden flex-col gap-5 rounded-3xl border-2 border-ink bg-white p-6 shadow-hard lg:flex">
+          <div className="hidden flex-col gap-5 rounded-3xl border-2 border-ink bg-surface p-6 shadow-hard lg:flex">
             {Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className="flex flex-col gap-2">
                 <Bone className="h-4 w-20" />

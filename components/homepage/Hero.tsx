@@ -16,11 +16,11 @@ const floatingCards = [
 
 export default function Hero() {
   return (
-    <section className="overflow-hidden bg-[#F7F4FF]">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-12 sm:px-8 lg:grid-cols-2">
+    <section className="overflow-hidden bg-paper">
+      <div className="mx-auto flex max-w-7xl flex-col-reverse items-center gap-12 px-5 py-12 sm:px-8 lg:flex-row">
         {/* Left content */}
         <div className="relative z-10">
-          <span className="inline-flex rounded-full border-2 border-ink bg-lemon px-3 py-1 text-xs font-bold text-ink shadow-hard-sm">
+          <span className="inline-flex rounded-full border-2 border-ink bg-lemon px-3 py-1 text-xs font-bold text-accent-fg shadow-hard-sm">
             Tuition and mentorship
           </span>
 
@@ -28,7 +28,7 @@ export default function Hero() {
             Find your ideal{" "}
             <span className="relative inline-block">
               <span className="absolute inset-0 -rotate-1 rounded-lg bg-lemon" />
-              <span className="relative">tutor</span>
+              <span className="relative text-accent-fg">tutor</span>
             </span>{" "}
             today
           </h1>
@@ -41,7 +41,7 @@ export default function Hero() {
           {/* Search bar */}
           <form
             action="/tuitions"
-            className="mt-6 flex max-w-xl items-center gap-2 rounded-full border-2 border-ink bg-white p-2 shadow-hard"
+            className="mt-6 flex max-w-xl items-center gap-2 rounded-full border-2 border-ink bg-surface p-2 shadow-hard"
           >
             <Search className="ml-3 size-5 shrink-0 text-ink/50" />
 
@@ -54,7 +54,7 @@ export default function Hero() {
 
             <button
               type="submit"
-              className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border-2 border-ink bg-lemon px-4 py-2.5 text-sm font-bold text-ink shadow-hard-sm transition-all hover:translate-x-0.5 hover:-translate-y-0.5 hover:shadow-none active:translate-x-0 active:translate-y-0"
+              className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border-2 border-ink bg-lemon px-4 py-2.5 text-sm font-bold text-accent-fg shadow-hard-sm transition-all hover:translate-x-0.5 hover:-translate-y-0.5 hover:shadow-none active:translate-x-0 active:translate-y-0"
             >
               Browse Tuitions
               <ArrowRight className="size-4" />
@@ -70,8 +70,8 @@ export default function Hero() {
               key={card.subject}
               className={`${card.className} z-10 w-40 rounded-2xl border-2 border-ink p-4 shadow-hard sm:w-44`}
             >
-              <p className="font-black text-ink">{card.subject}</p>
-              <p className="mt-1 text-xs text-ink/80">{card.details}</p>
+              <p className="font-black text-accent-fg">{card.subject}</p>
+              <p className="mt-1 text-xs text-accent-fg/80">{card.details}</p>
             </div>
           ))}
 

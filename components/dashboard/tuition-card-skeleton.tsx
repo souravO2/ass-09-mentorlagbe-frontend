@@ -2,7 +2,7 @@ import Bone from "./bone"
 
 export default function TuitionCardSkeleton() {
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-2xl border-2 border-ink bg-white shadow-hard">
+    <div className="flex h-full flex-col overflow-hidden rounded-2xl border-2 border-ink bg-surface shadow-hard">
       <Bone className="aspect-video rounded-none border-0 border-b-2" />
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex gap-2">

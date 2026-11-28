@@ -63,13 +63,13 @@ function StepGrid({ steps }: { steps: Step[] }) {
           key={step.title}
           className={`flex h-full flex-col rounded-2xl border-2 border-ink p-6 shadow-hard ${step.color}`}
         >
-          <span className="mb-4 grid size-14 place-items-center rounded-full border-2 border-ink bg-white font-heading text-2xl font-black">
+          <span className="mb-4 grid size-14 place-items-center rounded-full border-2 border-ink bg-surface font-heading text-2xl font-black">
             {i + 1}
           </span>
-          <h3 className="font-heading text-xl leading-tight font-black">
+          <h3 className="font-heading text-xl leading-tight font-black text-accent-fg">
             {step.title}
           </h3>
-          <p className="mt-2 leading-relaxed">{step.text}</p>
+          <p className="mt-2 leading-relaxed text-accent-fg">{step.text}</p>
         </li>
       ))}
     </ol>
@@ -80,12 +80,14 @@ export default function HowItWorksPage() {
   return (
     <main>
       <section className="mx-auto max-w-7xl px-6 pt-16 pb-6">
-        <span className="mb-5 inline-block rounded-full border-2 border-ink bg-lemon px-3 py-1 text-sm font-extrabold">
+        <span className="mb-5 inline-block rounded-full border-2 border-ink bg-lemon px-3 py-1 text-sm font-extrabold text-accent-fg">
           How it works
         </span>
         <h1 className="font-heading text-5xl leading-[1.04] font-black tracking-tight md:text-6xl">
           Two sides,{" "}
-          <span className="rounded-lg bg-lemon px-2">one platform</span>
+          <span className="rounded-lg bg-lemon px-2 text-accent-fg">
+            one platform
+          </span>
         </h1>
         <p className="mt-5 max-w-xl text-lg text-ink-soft">
           Students find verified tutors. Tutors fill their batches. Admins keep
@@ -120,13 +122,13 @@ export default function HowItWorksPage() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/sign-up"
-              className="rounded-full border-2 border-ink bg-lemon px-6 py-3 font-bold text-ink shadow-hard-sm"
+              className="rounded-full border-2 border-ink bg-lemon px-6 py-3 font-bold text-accent-fg shadow-hard-sm"
             >
               Sign Up
             </Link>
             <Link
               href="/tuitions"
-              className="rounded-full border-2 border-ink bg-white px-6 py-3 font-bold text-ink shadow-hard-sm"
+              className="rounded-full border-2 border-ink bg-surface px-6 py-3 font-bold text-ink shadow-hard-sm"
             >
               Browse Tuitions
             </Link>

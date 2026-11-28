@@ -79,7 +79,7 @@ export default function ProjectBehindSection() {
         {/* Section heading */}
         <div className="mb-12 grid gap-6 md:grid-cols-2 md:items-end">
           <div>
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-lemon px-4 py-2 text-sm font-bold shadow-[3px_3px_0_0_#18181b]">
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full border-2 border-ink bg-lemon px-4 py-2 text-sm font-bold text-accent-fg shadow-[3px_3px_0_0_var(--shadow-color)]">
               <Code2 className="size-4" />
               Behind the project
             </span>
@@ -97,7 +97,7 @@ export default function ProjectBehindSection() {
         </div>
 
         {/* Technology stack */}
-        <div className="mb-8 rounded-3xl border-2 border-ink bg-paper p-6 shadow-[6px_6px_0_0_#18181b] sm:p-8">
+        <div className="mb-8 rounded-3xl border-2 border-ink bg-paper p-6 shadow-[6px_6px_0_0_var(--shadow-color)] sm:p-8">
           <div className="mb-5 flex items-center gap-3">
             <Workflow className="size-6" />
             <h3 className="text-xl font-black">Technology stack</h3>
@@ -107,7 +107,7 @@ export default function ProjectBehindSection() {
             {technologies.map((technology) => (
               <span
                 key={technology}
-                className="rounded-xl border-2 border-ink bg-white px-4 py-2 text-sm font-bold text-ink transition-transform hover:-translate-y-1"
+                className="rounded-xl border-2 border-ink bg-surface px-4 py-2 text-sm font-bold text-ink transition-transform hover:-translate-y-1"
               >
                 {technology}
               </span>
@@ -123,23 +123,23 @@ export default function ProjectBehindSection() {
             return (
               <article
                 key={item.number}
-                className={`group rounded-3xl border-2 border-ink ${item.color} p-6 shadow-[5px_5px_0_0_#18181b] transition-all hover:-translate-y-1 hover:shadow-[7px_7px_0_0_#18181b]`}
+                className={`group rounded-3xl border-2 border-ink ${item.color} p-6 shadow-[5px_5px_0_0_var(--shadow-color)] transition-all hover:-translate-y-1 hover:shadow-[7px_7px_0_0_var(--shadow-color)]`}
               >
                 <div className="mb-8 flex items-center justify-between">
-                  <div className="flex size-12 items-center justify-center rounded-xl border-2 border-ink bg-white">
+                  <div className="flex size-12 items-center justify-center rounded-xl border-2 border-ink bg-surface">
                     <Icon className="size-6 text-ink" />
                   </div>
 
-                  <span className="font-mono text-sm font-bold text-ink/50">
+                  <span className="font-mono text-sm font-bold text-accent-fg/50">
                     {item.number}
                   </span>
                 </div>
 
-                <h3 className="mb-3 text-xl font-black text-ink">
+                <h3 className="mb-3 text-xl font-black text-accent-fg">
                   {item.title}
                 </h3>
 
-                <p className="text-sm leading-6 text-ink/70">
+                <p className="text-sm leading-6 text-accent-fg/70">
                   {item.description}
                 </p>
               </article>
@@ -148,7 +148,7 @@ export default function ProjectBehindSection() {
         </div>
 
         {/* Closing statement */}
-        <div className="mt-10 flex flex-col gap-4 rounded-3xl border-2 border-ink bg-ink p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="mt-10 flex flex-col gap-4 rounded-3xl border-2 border-ink bg-inverse p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
             <p className="mb-2 text-sm font-semibold text-white/60">
               What I learned

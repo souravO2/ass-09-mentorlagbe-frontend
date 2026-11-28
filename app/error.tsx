@@ -15,7 +15,7 @@ export default function Error({
   }, [error])
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-lilac px-6 py-16 text-center">
+    <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-lilac px-6 py-16 text-center text-accent-fg">
       <p className="font-heading text-[clamp(5rem,18vw,9rem)] leading-[0.9] font-black tracking-tight">
         Oops
       </p>
@@ -27,7 +27,7 @@ export default function Error({
         home page.
       </p>
       {error.digest && (
-        <p className="rounded-full border-2 border-ink bg-white px-3 py-1 text-xs font-bold">
+        <p className="rounded-full border-2 border-ink bg-surface px-3 py-1 text-xs font-bold text-ink">
           Error ID: {error.digest}
         </p>
       )}
@@ -35,7 +35,7 @@ export default function Error({
         <button
           type="button"
           onClick={() => reset()}
-          className="rounded-full border-2 border-ink bg-white px-6 py-3 font-bold text-ink shadow-hard-sm"
+          className="rounded-full border-2 border-ink bg-surface px-6 py-3 font-bold text-ink shadow-hard-sm"
         >
           Try again
         </button>

@@ -7,6 +7,7 @@ import MobileMenu from "./MobileMenu"
 import NavButtons from "./NavButtons"
 import NavLinks from "./NavLinks"
 import ProfileMenu from "./ProfileMenu"
+import ThemeToggle from "./ThemeToggle"
 
 export default function Navbar() {
   const { data: session, isPending } = authClient.useSession()
@@ -15,7 +16,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 px-4 pt-4">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-full border-2 border-ink bg-white py-2.5 pr-3 pl-5 shadow-hard">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-full border-2 border-ink bg-surface py-2.5 pr-3 pl-5 shadow-hard">
         <Logo />
 
         {/* Desktop navigation */}
@@ -23,13 +24,22 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2.5">
           {/* Desktop account actions */}
-          <div className="hidden lg:flex">
+          <div className="hidden items-center gap-2.5 lg:flex">
             {isPending ? (
-              <div className="h-11 w-28 animate-pulse rounded-full border-2 border-ink bg-lilac/40" />
+              <>
+                <ThemeToggle />
+                <div className="h-11 w-28 animate-pulse rounded-full border-2 border-ink bg-lilac/40" />
+              </>
             ) : user ? (
-              <ProfileMenu user={user} />
+              <>
+                <ThemeToggle />
+                <ProfileMenu user={user} />
+              </>
             ) : (
-              <NavButtons />
+              <>
+                <ThemeToggle />
+                <NavButtons />
+              </>
             )}
           </div>
 

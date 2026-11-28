@@ -34,7 +34,7 @@ export default function TuitionCard({
   return (
     <article
       className={cn(
-        "flex h-full flex-col overflow-hidden rounded-2xl border-2 border-ink bg-white shadow-hard",
+        "flex h-full flex-col overflow-hidden rounded-2xl border-2 border-ink bg-surface shadow-hard",
         className
       )}
     >
@@ -55,16 +55,24 @@ export default function TuitionCard({
 
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex flex-wrap gap-2">
-          <Badge variant="outline" className={cn(tagClass, "bg-lemon")}>
+          <Badge
+            variant="outline"
+            className={cn(tagClass, "bg-lemon dark:text-accent-fg")}
+          >
             {t.subject}
           </Badge>
           <Badge
             variant="outline"
-            className={cn(tagClass, t.mode === "Online" ? "bg-mint" : "bg-sky")}
+            className={cn(
+              tagClass,
+              t.mode === "Online"
+                ? "bg-mint dark:text-accent-fg"
+                : "bg-sky dark:text-accent-fg"
+            )}
           >
             {t.mode}
           </Badge>
-          <Badge variant="outline" className={cn(tagClass, "bg-white")}>
+          <Badge variant="outline" className={cn(tagClass, "bg-surface")}>
             {t.classLevel}
           </Badge>
         </div>

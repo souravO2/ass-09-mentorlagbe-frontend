@@ -43,7 +43,7 @@ const approvalStyle: Record<Tuition["approvalStatus"], string> = {
   rejected: "bg-coral",
 }
 
-const outlineBtn = "h-9 rounded-full border-2 border-ink bg-white font-bold"
+const outlineBtn = "h-9 rounded-full border-2 border-ink bg-surface font-bold"
 
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", {
@@ -142,7 +142,7 @@ const MyTuitionsTable = ({ tuitions }: { tuitions: Tuition[] }) => {
         {items.map((t) => (
           <li
             key={t._id}
-            className="flex min-w-0 flex-col gap-4 rounded-2xl border-2 border-ink bg-white p-4 shadow-hard"
+            className="flex min-w-0 flex-col gap-4 rounded-2xl border-2 border-ink bg-surface p-4 shadow-hard"
           >
             {/* Banner and details */}
             <div className="flex min-w-0 gap-4">
@@ -194,7 +194,7 @@ const MyTuitionsTable = ({ tuitions }: { tuitions: Tuition[] }) => {
               <Badge
                 variant="outline"
                 className={cn(
-                  "rounded-full border-2 border-ink font-extrabold text-ink capitalize",
+                  "rounded-full border-2 border-ink font-extrabold text-accent-fg capitalize",
                   approvalStyle[t.approvalStatus]
                 )}
               >
@@ -204,7 +204,7 @@ const MyTuitionsTable = ({ tuitions }: { tuitions: Tuition[] }) => {
               <span
                 className={cn(
                   "rounded-full border-2 border-ink px-3 py-1 text-xs font-extrabold",
-                  t.isActive ? "bg-mint" : "bg-paper"
+                  t.isActive ? "bg-mint text-accent-fg" : "bg-paper"
                 )}
               >
                 {t.isActive ? "Active" : "Closed"}
@@ -226,7 +226,7 @@ const MyTuitionsTable = ({ tuitions }: { tuitions: Tuition[] }) => {
                 variant="outline"
                 disabled={busyId === t._id}
                 onClick={() => requestStatusChange(t)}
-                className={cn(outlineBtn, "hover:bg-mint")}
+                className={cn(outlineBtn, "hover:bg-mint hover:text-accent-fg")}
               >
                 {busyId === t._id
                   ? "Updating…"
@@ -238,7 +238,10 @@ const MyTuitionsTable = ({ tuitions }: { tuitions: Tuition[] }) => {
               <Button
                 variant="outline"
                 onClick={() => setDeleteTarget(t)}
-                className={cn(outlineBtn, "hover:bg-coral")}
+                className={cn(
+                  outlineBtn,
+                  "hover:bg-coral hover:text-accent-fg"
+                )}
               >
                 <Trash2 className="size-4" aria-hidden="true" />
                 Delete
@@ -249,7 +252,7 @@ const MyTuitionsTable = ({ tuitions }: { tuitions: Tuition[] }) => {
       </ul>
 
       {/* Desktop table */}
-      <div className="hidden rounded-3xl border-2 border-ink bg-white p-2 shadow-hard lg:block">
+      <div className="hidden rounded-3xl border-2 border-ink bg-surface p-2 shadow-hard lg:block">
         <Table>
           <TableHeader>
             <TableRow>
@@ -303,7 +306,7 @@ const MyTuitionsTable = ({ tuitions }: { tuitions: Tuition[] }) => {
                   <Badge
                     variant="outline"
                     className={cn(
-                      "rounded-full border-2 border-ink font-extrabold text-ink capitalize",
+                      "rounded-full border-2 border-ink font-extrabold text-accent-fg capitalize",
                       approvalStyle[t.approvalStatus]
                     )}
                   >
@@ -332,7 +335,10 @@ const MyTuitionsTable = ({ tuitions }: { tuitions: Tuition[] }) => {
                       variant="outline"
                       disabled={busyId === t._id}
                       onClick={() => requestStatusChange(t)}
-                      className={cn(outlineBtn, "hover:bg-mint")}
+                      className={cn(
+                        outlineBtn,
+                        "hover:bg-mint hover:text-accent-fg"
+                      )}
                     >
                       {busyId === t._id
                         ? "Updating…"
@@ -344,7 +350,10 @@ const MyTuitionsTable = ({ tuitions }: { tuitions: Tuition[] }) => {
                     <Button
                       variant="outline"
                       onClick={() => setDeleteTarget(t)}
-                      className={cn(outlineBtn, "hover:bg-coral")}
+                      className={cn(
+                        outlineBtn,
+                        "hover:bg-coral hover:text-accent-fg"
+                      )}
                     >
                       <Trash2 className="size-4" aria-hidden="true" />
                       Delete
@@ -362,7 +371,7 @@ const MyTuitionsTable = ({ tuitions }: { tuitions: Tuition[] }) => {
         open={!!editTarget}
         onOpenChange={(open) => !open && setEditTarget(null)}
       >
-        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-3xl border-2 border-ink bg-white shadow-hard sm:max-w-2xl">
+        <DialogContent className="max-h-[90vh] overflow-y-auto rounded-3xl border-2 border-ink bg-surface shadow-hard sm:max-w-2xl">
           <DialogHeader>
             <DialogTitle className="font-heading text-2xl font-black">
               Edit tuition
@@ -389,7 +398,7 @@ const MyTuitionsTable = ({ tuitions }: { tuitions: Tuition[] }) => {
           if (!open) setStatusTarget(null)
         }}
       >
-        <AlertDialogContent className="rounded-3xl border-2 border-ink bg-white shadow-hard">
+        <AlertDialogContent className="rounded-3xl border-2 border-ink bg-surface shadow-hard">
           <AlertDialogHeader>
             <AlertDialogTitle className="font-heading text-2xl font-black">
               {statusTarget?.next
@@ -405,7 +414,7 @@ const MyTuitionsTable = ({ tuitions }: { tuitions: Tuition[] }) => {
           </AlertDialogHeader>
 
           <AlertDialogFooter>
-            <AlertDialogCancel className="h-12 rounded-full border-2 border-ink bg-white px-6 font-bold">
+            <AlertDialogCancel className="h-12 rounded-full border-2 border-ink bg-surface px-6 font-bold">
               Cancel
             </AlertDialogCancel>
 
@@ -432,7 +441,7 @@ const MyTuitionsTable = ({ tuitions }: { tuitions: Tuition[] }) => {
         open={!!deleteTarget}
         onOpenChange={(open) => !open && !deleting && setDeleteTarget(null)}
       >
-        <AlertDialogContent className="rounded-3xl border-2 border-ink bg-white shadow-hard">
+        <AlertDialogContent className="rounded-3xl border-2 border-ink bg-surface shadow-hard">
           <AlertDialogHeader>
             <AlertDialogTitle className="font-heading text-2xl font-black">
               Delete this tuition?
@@ -445,7 +454,7 @@ const MyTuitionsTable = ({ tuitions }: { tuitions: Tuition[] }) => {
           <AlertDialogFooter>
             <AlertDialogCancel
               disabled={deleting}
-              className="h-12 rounded-full border-2 border-ink bg-white px-6 font-bold"
+              className="h-12 rounded-full border-2 border-ink bg-surface px-6 font-bold"
             >
               Cancel
             </AlertDialogCancel>
@@ -455,7 +464,7 @@ const MyTuitionsTable = ({ tuitions }: { tuitions: Tuition[] }) => {
                 event.preventDefault()
                 confirmDelete()
               }}
-              className="h-12 rounded-full border-2 border-ink bg-coral px-6 font-bold text-ink hover:bg-coral/90"
+              className="h-12 rounded-full border-2 border-ink bg-coral px-6 font-bold text-accent-fg hover:bg-coral/90"
             >
               {deleting ? (
                 <>

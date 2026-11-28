@@ -26,7 +26,7 @@ export default function StatCard({ stat }: { stat: OverviewStat }) {
     <>
       <span
         className={cn(
-          "grid size-12 place-items-center rounded-xl border-2 border-ink",
+          "grid size-12 place-items-center rounded-xl border-2 border-ink text-accent-fg",
           colors[color]
         )}
       >
@@ -41,14 +41,14 @@ export default function StatCard({ stat }: { stat: OverviewStat }) {
   )
 
   const base =
-    "flex h-full flex-col gap-5 rounded-2xl border-2 border-ink bg-white p-6 shadow-hard"
+    "flex h-full flex-col gap-5 rounded-2xl border-2 border-ink bg-surface p-6 shadow-hard"
 
   return href ? (
     <Link
       href={href}
       className={cn(
         base,
-        "transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_black]"
+        "transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_var(--shadow-color)]"
       )}
     >
       {body}

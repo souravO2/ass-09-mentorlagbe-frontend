@@ -21,7 +21,6 @@ import { getServerToken } from "@/lib/session/serverToken"
 
 async function getTuition(id: string, role?: string): Promise<Tuition> {
   const token = await getServerToken()
-  console.log("Server token:", token) // Debugging line to check the token value
   const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/tuitions/${id}`, {
     cache: "no-store",
     headers: {
@@ -118,19 +117,24 @@ export default async function TuitionDetailsPage({
 
           <header className="flex flex-col gap-4">
             <div className="flex flex-wrap gap-2">
-              <Badge variant="outline" className={cn(tagClass, "bg-lemon")}>
+              <Badge
+                variant="outline"
+                className={cn(tagClass, "bg-lemon dark:text-accent-fg")}
+              >
                 {t.subject}
               </Badge>
               <Badge
                 variant="outline"
                 className={cn(
                   tagClass,
-                  t.mode === "Online" ? "bg-mint" : "bg-sky"
+                  t.mode === "Online"
+                    ? "bg-mint dark:text-accent-fg"
+                    : "bg-sky dark:text-accent-fg"
                 )}
               >
                 {t.mode}
               </Badge>
-              <Badge variant="outline" className={cn(tagClass, "bg-white")}>
+              <Badge variant="outline" className={cn(tagClass, "bg-surface")}>
                 {t.classLevel}
               </Badge>
             </div>

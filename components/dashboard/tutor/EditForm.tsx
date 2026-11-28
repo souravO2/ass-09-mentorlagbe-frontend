@@ -32,19 +32,19 @@ type EditState = {
 type EditErrors = Partial<Record<keyof EditState, string>>
 
 const inputClass =
-  "h-12 w-full rounded-xl border-2 border-ink bg-white px-4 font-medium placeholder:text-ink/45 focus-visible:ring-2 focus-visible:ring-lilac focus-visible:ring-offset-2 disabled:bg-paper"
+  "h-12 w-full rounded-xl border-2 border-ink bg-surface px-4 font-medium placeholder:text-ink/45 focus-visible:ring-2 focus-visible:ring-lilac focus-visible:ring-offset-2 disabled:bg-paper"
 
 const selectTriggerClass =
-  "h-12 w-full rounded-xl border-2 border-ink bg-white px-4 font-semibold focus-visible:ring-2 focus-visible:ring-lilac focus-visible:ring-offset-2"
+  "h-12 w-full rounded-xl border-2 border-ink bg-surface px-4 font-semibold focus-visible:ring-2 focus-visible:ring-lilac focus-visible:ring-offset-2"
 
 const selectContentClass =
-  "rounded-xl border-2 border-black bg-white p-1 shadow-[4px_4px_0_black]"
+  "rounded-xl border-2 border-ink bg-surface p-1 shadow-[4px_4px_0_var(--shadow-color)]"
 
 const selectItemClass =
-  "cursor-pointer rounded-lg font-semibold focus:bg-[#CBB8FF] focus:text-black data-[state=checked]:bg-lemon"
+  "cursor-pointer rounded-lg font-semibold focus:bg-lilac focus:text-black data-[state=checked]:bg-lemon data-[state=checked]:text-accent-fg"
 
 const textareaClass =
-  "min-h-40 w-full resize-y rounded-xl border-2 border-ink bg-white px-4 py-3 font-medium placeholder:text-ink/45 focus-visible:ring-2 focus-visible:ring-lilac focus-visible:ring-offset-2"
+  "min-h-40 w-full resize-y rounded-xl border-2 border-ink bg-surface px-4 py-3 font-medium placeholder:text-ink/45 focus-visible:ring-2 focus-visible:ring-lilac focus-visible:ring-offset-2"
 
 function Field({
   id,
@@ -66,7 +66,10 @@ function Field({
       </Label>
       {children}
       {error && (
-        <p role="alert" className="text-sm font-bold text-[#B3261E]">
+        <p
+          role="alert"
+          className="text-sm font-bold text-[#B3261E] dark:text-coral"
+        >
           {error}
         </p>
       )}
@@ -347,14 +350,14 @@ export default function EditForm({
           type="button"
           variant="outline"
           onClick={onClose}
-          className="h-12 rounded-full border-2 border-ink bg-white px-6 font-bold"
+          className="h-12 rounded-full border-2 border-ink bg-surface px-6 font-bold"
         >
           Cancel
         </Button>
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="h-12 rounded-full border-2 border-ink bg-lemon px-7 font-extrabold text-ink shadow-hard transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_black] disabled:translate-y-0 disabled:opacity-60"
+          className="h-12 rounded-full border-2 border-ink bg-lemon px-7 font-extrabold text-accent-fg shadow-hard transition hover:-translate-y-0.5 hover:shadow-[5px_5px_0_var(--shadow-color)] disabled:translate-y-0 disabled:opacity-60"
         >
           {isSubmitting ? (
             <>

@@ -20,7 +20,7 @@ export default function UserCell({
     <div className="flex min-w-0 items-center gap-3">
       <Avatar className="size-10 shrink-0 border-2 border-ink">
         <AvatarImage src={image ?? undefined} alt="" />
-        <AvatarFallback className="bg-lilac font-extrabold">
+        <AvatarFallback className="bg-lilac font-extrabold text-accent-fg">
           {initials}
         </AvatarFallback>
       </Avatar>
