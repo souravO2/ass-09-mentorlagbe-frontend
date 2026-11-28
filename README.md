@@ -14,11 +14,11 @@ Students and parents struggle to find verified tutors by subject, class level, m
 
 ## Test Accounts
 
-| Role    | Email               | Password            |
-| ------- | ------------------- | ------------------- |
-| Admin   | [admin@gmail.com]   | [Admin@gmail.com]   |
-| Tutor   | [tutor@gmail.com]   | [Tutor@gmail.com]   |
-| Student | [student@gmail.com] | [Student@gmail.com] |
+| Role    | Email             | Password          |
+| ------- | ----------------- | ----------------- |
+| Admin   | admin@gmail.com   | Admin@gmail.com   |
+| Tutor   | tutor@gmail.com   | Tutor@gmail.com   |
+| Student | student@gmail.com | Student@gmail.com |
 
 Stripe test card: `4242 4242 4242 4242`, any future expiry date, any CVC.
 
