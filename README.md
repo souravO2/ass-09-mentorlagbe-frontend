@@ -2,6 +2,8 @@
 
 A smart tuition and mentorship platform that connects students with verified tutors. Tutors post tuition batches, admins approve them, students apply, and both sides can upgrade to a Pro plan with Stripe.
 
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/souravo2/ass-09-mentorlagbe-frontend?utm_source=readme&utm_medium=badge)
+
 ## Purpose
 
 Students and parents struggle to find verified tutors by subject, class level, mode and budget, and tutors lack one place to show their batches and manage applicants. MentorLagbe solves both in one role-based system with three roles: **Student**, **Tutor** and **Admin**.
@@ -85,6 +87,7 @@ Stripe test card: `4242 4242 4242 4242`, any future expiry date, any CVC.
 | `tuitions`     | Tuition posts with `approvalStatus` and `isActive` |
 | `applications` | Student applications with a status                 |
 | `payments`     | Stripe payment records                             |
+
 
 ## Project Structure
 [![Architecture diagram of souravo2/ass-09-mentorlagbe-frontend](https://gitdiagram.com/souravo2/ass-09-mentorlagbe-frontend/diagram.png)](https://gitdiagram.com/souravo2/ass-09-mentorlagbe-frontend?utm_source=readme&utm_medium=picture)
