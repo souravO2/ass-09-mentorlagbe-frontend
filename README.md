@@ -86,6 +86,9 @@ Stripe test card: `4242 4242 4242 4242`, any future expiry date, any CVC.
 | `applications` | Student applications with a status                 |
 | `payments`     | Stripe payment records                             |
 
+## Project Structure
+[![Architecture diagram of souravo2/ass-09-mentorlagbe-frontend](https://gitdiagram.com/souravo2/ass-09-mentorlagbe-frontend/diagram.png)](https://gitdiagram.com/souravo2/ass-09-mentorlagbe-frontend?utm_source=readme&utm_medium=picture)
+
 ## Design System
 
 - **Colors:** ink `#111111`, blue `#3D3BF3`, lemon `#FFD93D`, coral `#FF5D43`, mint `#8DF0C2`, lilac `#C9B8FF`, sky `#9AD7FF`, paper `#F7F5FF`
@@ -101,6 +104,7 @@ Stripe test card: `4242 4242 4242 4242`, any future expiry date, any CVC.
 `express`, `cors`, `dotenv`, `mongodb`, `stripe`, `jsonwebtoken`, `better-auth`
 
 > Keep this list the same as your `package.json` files.
+
 
 ## Environment Variables
 
