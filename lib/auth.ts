@@ -2,8 +2,19 @@ import { betterAuth } from "better-auth"
 import { MongoClient } from "mongodb"
 import { mongodbAdapter } from "@better-auth/mongo-adapter"
 
-const client = new MongoClient(process.env.MDB_URI as string)
-const db = client.db("mentorlagbe")
+const uri = process.env.MDB_URI
+
+if (!uri) {
+  throw new Error("Missing MONGO_URI environment variable")
+}
+
+const client = new MongoClient(uri, {
+  maxPoolSize: 10,
+})
+
+const clientPromise = client.connect()
+
+const db = (await clientPromise).db("mentorlagbe")
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, {
