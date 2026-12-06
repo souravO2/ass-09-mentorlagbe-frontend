@@ -14,6 +14,9 @@ Students and parents struggle to find verified tutors by subject, class level, m
 - **Client repository:** https://github.com/souravO2/ass-09-mentorlagbe-frontend
 - **Server repository:** https://github.com/souravO2/ass-09-mentorlagbe-backend
 
+## Project Structure
+[![Architecture diagram of souravo2/ass-09-mentorlagbe-frontend](https://gitdiagram.com/souravo2/ass-09-mentorlagbe-frontend/diagram.png)](https://gitdiagram.com/souravo2/ass-09-mentorlagbe-frontend?utm_source=readme&utm_medium=picture)
+
 ## Test Accounts
 
 | Role    | Email             | Password          |
@@ -89,8 +92,6 @@ Stripe test card: `4242 4242 4242 4242`, any future expiry date, any CVC.
 | `payments`     | Stripe payment records                             |
 
 
-## Project Structure
-[![Architecture diagram of souravo2/ass-09-mentorlagbe-frontend](https://gitdiagram.com/souravo2/ass-09-mentorlagbe-frontend/diagram.png)](https://gitdiagram.com/souravo2/ass-09-mentorlagbe-frontend?utm_source=readme&utm_medium=picture)
 
 ## Design System
 
