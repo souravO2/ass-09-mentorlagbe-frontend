@@ -106,8 +106,6 @@ Stripe test card: `4242 4242 4242 4242`, any future expiry date, any CVC.
 **Server**
 `express`, `cors`, `dotenv`, `mongodb`, `stripe`, `jsonwebtoken`, `better-auth`
 
-> Keep this list the same as your `package.json` files.
-
 
 ## Environment Variables
 
@@ -116,10 +114,13 @@ Stripe test card: `4242 4242 4242 4242`, any future expiry date, any CVC.
 ```env
 # Backend and frontend URLs
 NEXT_PUBLIC_API_URL=http://localhost:5000
-NEXT_PUBLIC_APP_URL=http://localhost:3000
+
+# MongoDB URI
+MDB_URI=your MongoDB URI
 
 # Random secret, generate with: openssl rand -base64 32
 BETTER_AUTH_SECRET=your_random_secret
+BETTER_AUTH_URL=http://localhost:3000
 
 # Stripe dashboard > Developers > API keys (use test keys)
 STRIPE_SECRET_KEY=sk_test_xxxxxxxxxxxxxxxxxxxx
@@ -141,7 +142,7 @@ IMGBB_API_KEY=your_imgbb_key
 PORT=5000
 
 # MongoDB Atlas > Connect > Drivers
-MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/<database>
+MDB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/<database>
 
 # Frontend URL, used for CORS and Stripe redirects
 CLIENT_URL=http://localhost:3000
@@ -164,18 +165,24 @@ INTERNAL_API_SECRET=your_random_hex_string
 
 ## Run Locally
 
+Make Sure pnpm is installed
+```
+npm install -g pnpm
+pnpm --version
+```
+
 ```bash
 # Server
 git clone [SERVER_REPO_URL]
 cd [SERVER_FOLDER]
-npm install
-npm run dev
+pnpm install
+pnpm dev
 
 # Client
 git clone [CLIENT_REPO_URL]
 cd [CLIENT_FOLDER]
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 For payments, forward Stripe webhooks to the server:
